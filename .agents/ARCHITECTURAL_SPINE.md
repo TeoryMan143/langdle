@@ -355,7 +355,7 @@ predate the split and stay exactly as the mobile app calls them.
 | GET | `/daily` | — | the language of the day |
 | GET | `/:id?target=` | — | `{ guessed }` when right, the feature matching otherwise, plus `hints` (`distanceKm` and `bearing` between the closest of their `locations`, `relation`: `genus` / `family` / `none`) when both languages have the data behind them; `target` defaults to the daily language |
 | GET | `/history` | B | the user's games |
-| PUT | `/history` | B | stores a finished game |
+| PUT | `/history` | B | stores a finished game; a daily one once per day (a repeat answers the stored row) |
 | GET | `/jobs/daily` | C | rolls the language of the day |
 
 ### `/api/meta`

@@ -729,6 +729,7 @@
     }
   },
   "Game": {
+    "historyImported": "La partida de hoy se añadió a tu historial",
     "selectToGuess": "¡Selecciona un idioma para adivinar!",
     "typeGuess": "Escribe tu respuesta",
     "guess": "Adivinar",

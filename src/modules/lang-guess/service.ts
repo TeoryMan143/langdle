@@ -1,4 +1,4 @@
-import { desc, eq } from 'drizzle-orm';
+import { and, desc, eq, sql } from 'drizzle-orm';
 import {
   getStringByKey,
   setStringToKey,
@@ -189,11 +189,34 @@ export function getHints(guess: Language, target: Language): GuessHints {
 /*                                Game history                               */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Stores a finished game. A user has one daily game per day: storing it again
+ * (another device, or a game played signed out and imported on sign-in)
+ * answers the one already stored.
+ */
 export async function addGuessesHistory(
   userId: string,
   historyData: GuessHistoryReq,
 ) {
   try {
+    if (historyData.type === 'daily') {
+      const [stored] = await db
+        .select()
+        .from(gameHistoryTable)
+        .where(
+          and(
+            eq(gameHistoryTable.userId, userId),
+            eq(gameHistoryTable.type, 'daily'),
+            eq(gameHistoryTable.date, sql`current_date`),
+          ),
+        )
+        .limit(1);
+
+      if (stored) {
+        return stored;
+      }
+    }
+
     const [gameHistory] = await db
       .insert(gameHistoryTable)
       .values({ userId, ...historyData })

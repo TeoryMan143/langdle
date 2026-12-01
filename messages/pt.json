@@ -729,6 +729,7 @@
     }
   },
   "Game": {
+    "historyImported": "O jogo de hoje foi adicionado ao seu histórico",
     "selectToGuess": "Selecione um idioma para adivinhar!",
     "typeGuess": "Digite sua resposta",
     "guess": "Adivinhar",

@@ -12,29 +12,14 @@ import {
   useState,
 } from 'react';
 import { toast } from 'sonner';
-import { useLocalStorage } from 'usehooks-ts';
 import { getUTCDateString, randomId } from '@/core/lib/utils';
 import { Language } from '@/core/types';
 import { useGameLog } from '@/modules/game-logs/hooks/use-game-log';
 import { useLangSearch } from '@/modules/lang-data/hooks/use-lang-search';
 import type { LangSearchResult, LanguageName } from '@/modules/lang-data/types';
 import { addGameHistory, checkGuess } from '../actions';
-import { LanguageGuess } from '../types';
-
-/**
- * Progress of today's daily game. `targetId` ties it to the language it was
- * played against: the cron that rolls the daily language does not fire at
- * 00:00 UTC sharp, so a save dated today can belong to yesterday's language.
- * `gameId` keeps a resumed game's logs together (saves from before it have
- * none and get a new one).
- */
-type SavedGuesses = {
-  date: string;
-  targetId: string | null;
-  gameId?: string;
-  guesses: LanguageGuess[];
-  dailyLang: Language | null;
-};
+import type { GuessHistoryReq, LanguageGuess } from '../types';
+import { EMPTY_SAVE, MAX_ATTEMPTS, useDaySave } from './use-day-save';
 
 type UseGameProps = {
   langSearchData: LangSearchResult;
@@ -54,15 +39,6 @@ type UseGameProps = {
 
 const GameContext = createContext<UseGameProps | null>(null);
 
-const MAX_ATTEMPTS = 5;
-
-const EMPTY_SAVE: SavedGuesses = {
-  date: 'invalid',
-  targetId: null,
-  guesses: [],
-  dailyLang: null,
-};
-
 export const GameProvider = ({
   children,
   targetLang: initialTargetLang,
@@ -81,10 +57,7 @@ export const GameProvider = ({
   const [query, setQuery] = useState('');
   const langSearchData = useLangSearch({ query });
 
-  const [localGuesses, setLocalGuesses] = useLocalStorage<SavedGuesses>(
-    'day-save',
-    EMPTY_SAVE,
-  );
+  const [localGuesses, setLocalGuesses] = useDaySave();
 
   const t = useTranslations('Game');
 
@@ -140,13 +113,15 @@ export const GameProvider = ({
   useEffect(() => {
     if (type === 'daily') {
       if (hasRetrievedSave.current && !localGuesses.dailyLang) {
-        setLocalGuesses({
+        // Keeps `recorded`: a lost game is stored before its last guess is.
+        setLocalGuesses(prev => ({
           date: getUTCDateString(),
           targetId: targetLang.id,
           gameId: gameId.current,
           guesses,
           dailyLang: null,
-        });
+          recorded: prev.recorded,
+        }));
       }
     }
   }, [guesses, setLocalGuesses, localGuesses.dailyLang, targetLang.id, type]);
@@ -158,6 +133,24 @@ export const GameProvider = ({
   }, [selectedLang]);
 
   const inputRef = useRef<HTMLInputElement>(null);
+
+  /**
+   * Adds the finished game to the history when signed in, and marks a daily
+   * save as recorded so it is not imported again on sign-in.
+   */
+  const recordGame = async (
+    game: Omit<GuessHistoryReq, 'type' | 'targetLang'>,
+  ) => {
+    const res = await addGameHistory({
+      ...game,
+      targetLang: targetLang.id,
+      type,
+    });
+
+    if (res.success && type === 'daily') {
+      setLocalGuesses(prev => ({ ...prev, recorded: true }));
+    }
+  };
 
   const handleGuess = async () => {
     if (guesses.length >= MAX_ATTEMPTS) {
@@ -196,12 +189,7 @@ export const GameProvider = ({
       setHasGuessed(true);
       logEvent('guess', { ...logDetails, guessLang: selectedLang.id });
       logEvent('win', logDetails);
-      await addGameHistory({
-        guessed: true,
-        guesses: guesses.length + 1,
-        targetLang: targetLang.id,
-        type,
-      });
+      await recordGame({ guessed: true, guesses: guesses.length + 1 });
       return;
     }
 
@@ -230,12 +218,7 @@ export const GameProvider = ({
 
     if (guesses.length === MAX_ATTEMPTS - 1) {
       logEvent('lose', logDetails);
-      await addGameHistory({
-        guessed: false,
-        guesses: guesses.length + 1,
-        targetLang: targetLang.id,
-        type,
-      });
+      await recordGame({ guessed: false, guesses: guesses.length + 1 });
     }
 
     const { id, name, exonym } = selectedLang;

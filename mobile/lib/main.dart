@@ -11,6 +11,7 @@ import 'modules/auth/auth_controller.dart';
 import 'modules/auth/auth_repository.dart';
 import 'modules/game_logs/game_log_repository.dart';
 import 'modules/lang_data/lang_repository.dart';
+import 'modules/lang_guess/daily_save_sync.dart';
 import 'modules/lang_guess/guess_repository.dart';
 import 'modules/lang_permissions/permission_repository.dart';
 import 'modules/meta/meta_repository.dart';
@@ -52,9 +53,30 @@ class LangdleApp extends StatefulWidget {
 
 class _LangdleAppState extends State<LangdleApp> {
   late final GoRouter _router = buildRouter(widget.auth);
+  final _messenger = GlobalKey<ScaffoldMessengerState>();
+
+  // Created here rather than lazily by their providers: [DailySaveSync] needs
+  // the same instances from the start.
+  late final _guesses = GuessRepository(widget.api);
+  final _saves = DailySaveStore();
+  late final DailySaveSync _saveSync;
+
+  @override
+  void initState() {
+    super.initState();
+    _saveSync = DailySaveSync(
+      signedIn: widget.auth.signedInChanges,
+      saves: _saves,
+      guesses: _guesses,
+      onImported: () => _messenger.currentState?.showSnackBar(
+        SnackBar(content: Text(widget.locale.t('Game.historyImported'))),
+      ),
+    );
+  }
 
   @override
   void dispose() {
+    _saveSync.dispose();
     _router.dispose();
     super.dispose();
   }
@@ -70,10 +92,10 @@ class _LangdleAppState extends State<LangdleApp> {
         Provider.value(value: api),
         Provider(create: (_) => LangRepository(api)),
         Provider(create: (_) => PermissionRepository(api)),
-        Provider(create: (_) => GuessRepository(api)),
+        Provider.value(value: _guesses),
         Provider(create: (_) => MetaRepository(api)),
         Provider(create: (_) => ProfileRepository(api)),
-        Provider(create: (_) => DailySaveStore()),
+        Provider.value(value: _saves),
         Provider(create: (_) => GameLogRepository(api, locale: widget.locale)),
       ],
       child: Consumer<LocaleController>(
@@ -87,6 +109,7 @@ class _LangdleAppState extends State<LangdleApp> {
             for (final code in LocaleController.supported) Locale(code),
           ],
           routerConfig: _router,
+          scaffoldMessengerKey: _messenger,
         ),
       ),
     );
