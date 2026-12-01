@@ -11,6 +11,7 @@ import { noto } from '@/core/lib/fonts';
 import { routing } from '@/i18n/routing';
 import InstallAppDialog from '@/modules/app-install/components/install-app-dialog';
 import { auth } from '@/modules/auth/actions';
+import DaySaveSync from '@/modules/lang-guess/components/day-save-sync';
 
 const OG_LOCALES: Record<string, string> = {
   en: 'en_US',
@@ -72,6 +73,7 @@ export default async function RootLayout({
               <Toaster />
               <Header />
               <InstallAppDialog />
+              <DaySaveSync />
               <div className='flex-1 py-3 h-full'>{children}</div>
               <Footer />
             </NextIntlClientProvider>

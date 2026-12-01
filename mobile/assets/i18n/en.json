@@ -729,6 +729,7 @@
     }
   },
   "Game": {
+    "historyImported": "Today's game was added to your history",
     "selectToGuess": "Select a language to guess!",
     "typeGuess": "Type your guess",
     "guess": "Guess",

@@ -49,6 +49,7 @@ class DailySave {
     required this.guesses,
     required this.won,
     this.gameId,
+    this.recorded = false,
   });
 
   factory DailySave.fromJson(Map<String, dynamic> json) => DailySave(
@@ -61,6 +62,7 @@ class DailySave {
     ],
     won: json['won'] as bool,
     gameId: json['gameId'] as String?,
+    recorded: json['recorded'] as bool? ?? false,
   );
 
   /// UTC date (`yyyy-mm-dd`) the game belongs to.
@@ -72,12 +74,26 @@ class DailySave {
   /// Keeps a resumed game's logs together; saves from before it have none.
   final String? gameId;
 
+  /// The finished game is in a user's history, so a game played signed out
+  /// is imported on sign-in exactly once ([DailySaveSync]).
+  final bool recorded;
+
+  DailySave copyWith({bool? recorded}) => DailySave(
+    date: date,
+    targetId: targetId,
+    guesses: guesses,
+    won: won,
+    gameId: gameId,
+    recorded: recorded ?? this.recorded,
+  );
+
   Map<String, dynamic> toJson() => {
     'date': date,
     'targetId': targetId,
     'guesses': [for (final guess in guesses) guess.toJson()],
     'won': won,
     'gameId': ?gameId,
+    'recorded': recorded,
   };
 }
 

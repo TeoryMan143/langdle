@@ -342,6 +342,52 @@ describe('PUT /guess/history', () => {
     expect(res.body).toMatchObject({ type: 'random', guessed: false });
   });
 
+  test('keeps one daily game per day: a repeat answers the stored one', async () => {
+    const { token } = await createTestUser();
+
+    const first = await api('PUT', '/guess/history', { token, body: game });
+    // A game played signed out and imported on sign-in, or another device.
+    const again = await api('PUT', '/guess/history', {
+      token,
+      body: { ...game, guesses: 5, guessed: false },
+    });
+
+    expect(again.status).toBe(200);
+    expect(again.body.id).toBe(first.body.id);
+    expect(again.body).toMatchObject(game);
+
+    const history = await api('GET', '/guess/history', { token });
+    expect(history.body).toHaveLength(1);
+  });
+
+  test('the daily limit is per user', async () => {
+    const me = await createTestUser();
+    const other = await createTestUser();
+
+    await api('PUT', '/guess/history', { token: me.token, body: game });
+    const res = await api('PUT', '/guess/history', {
+      token: other.token,
+      body: game,
+    });
+
+    expect(res.body.userId).toBe(other.user.id);
+    expect(
+      (await api('GET', '/guess/history', { token: other.token })).body,
+    ).toHaveLength(1);
+  });
+
+  test('random games are all stored', async () => {
+    const { token } = await createTestUser();
+    const random = { ...game, type: 'random' };
+
+    await api('PUT', '/guess/history', { token, body: random });
+    await api('PUT', '/guess/history', { token, body: random });
+
+    expect((await api('GET', '/guess/history', { token })).body).toHaveLength(
+      2,
+    );
+  });
+
   test('the client cannot write on behalf of another user', async () => {
     const me = await createTestUser();
     const other = await createTestUser();

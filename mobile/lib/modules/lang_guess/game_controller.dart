@@ -57,6 +57,9 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   bool _submitting = false;
   String? _startedOn;
   String _gameId = '';
+
+  /// The finished daily game is in the history (see [DailySave.recorded]).
+  bool _recorded = false;
   Timer? _hintTimer;
   bool _disposed = false;
 
@@ -80,6 +83,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     _error = null;
     _guesses = const [];
     _selected = null;
+    _recorded = false;
     _notify();
 
     try {
@@ -129,6 +133,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
 
     _guesses = save.guesses;
     _gameId = save.gameId ?? _gameId;
+    _recorded = save.recorded;
     _status = save.won
         ? GameStatus.won
         : _guesses.length >= maxAttempts
@@ -224,6 +229,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
         guesses: _guesses,
         won: _status == GameStatus.won,
         gameId: _gameId,
+        recorded: _recorded,
       ),
     );
   }
@@ -272,6 +278,11 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
           guessed: won,
         ),
       );
+
+      if (type == GameType.daily) {
+        _recorded = true;
+        await _saveDaily();
+      }
     } catch (e) {
       debugPrint('Game not added to the history: $e');
     }
