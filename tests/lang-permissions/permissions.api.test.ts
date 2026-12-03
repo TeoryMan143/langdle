@@ -220,6 +220,23 @@ describe('PUT /lang/permissions/claim/:token', () => {
     expect(await db.select().from(langTokenTable)).toHaveLength(0);
   });
 
+  test('the same user claiming the same token again succeeds', async () => {
+    await seedLanguage('spanish');
+    const { token } = await mintToken();
+    const editor = await createTestUser();
+
+    await api('PUT', `/lang/permissions/claim/${token}`, {
+      token: editor.token,
+    });
+    const res = await api('PUT', `/lang/permissions/claim/${token}`, {
+      token: editor.token,
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ lang: 'spanish' });
+    expect(await db.select().from(langPermissionTable)).toHaveLength(1);
+  });
+
   test('claiming twice does not duplicate the permission', async () => {
     await seedLanguage('spanish');
     const editor = await createTestUser();

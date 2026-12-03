@@ -102,7 +102,14 @@ export async function setUserPermission(
       .returning({ lang: langTokenTable.lang });
 
     if (!langToken) {
-      return { success: false, key: 'tokenNotFound' };
+      // The claim runs while /addpermission renders, so a second render (a
+      // reload, a router refresh after sign up) finds the row already spent:
+      // if this user holds the language, that spent claim was theirs.
+      const held = await getUserLangPermissions(userId);
+
+      return held.includes(payload.lang)
+        ? { success: true, lang: payload.lang }
+        : { success: false, key: 'tokenNotFound' };
     }
 
     const { lang } = langToken;
