@@ -50,6 +50,9 @@ function QueryRes({ onSelect }: Props) {
           >
             <div className='absolute h-[105%] bg-main w-full scale-x-0 group-hover:scale-100 transition-transform duration-250 z-20' />
             <button
+              // Safari never focuses a tapped button: the input's blur would
+              // hide this list (focus-within) before the click lands.
+              onMouseDown={e => e.preventDefault()}
               onClick={() => onSelect(lang)}
               className='text-sm md:text-base flex gap-2 justify-center py-2 cursor-pointer bg-none realtive z-30 size-full'
             >
