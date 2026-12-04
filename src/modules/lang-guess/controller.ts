@@ -10,6 +10,7 @@ import {
   getGuessesHistory,
   getHints,
   getMatching,
+  getStreaks,
   getTargetLang,
   rollDailyLang,
 } from './service';
@@ -44,6 +45,16 @@ langGuessRouter.put('/history', authMiddleware, async c => {
   }
 
   return c.json(historyResult);
+});
+
+langGuessRouter.get('/streaks', authMiddleware, async c => {
+  const streaks = await getStreaks(c.get('user').id);
+
+  if (!streaks) {
+    return unknownError(c, 'The streaks could not be read');
+  }
+
+  return c.json(streaks);
 });
 
 langGuessRouter.get('/jobs/daily', cronMiddleware, async c => {

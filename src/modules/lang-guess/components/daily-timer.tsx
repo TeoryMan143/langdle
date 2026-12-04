@@ -19,7 +19,8 @@ function formatTime(ms: number) {
   return [h, m, s].map(n => String(n).padStart(2, '0')).join(':');
 }
 
-function DailyTimer() {
+/** `bare` gives the time alone, for a place that labels it itself. */
+function DailyTimer({ bare }: { bare?: boolean }) {
   const t = useTranslations('Game');
   const [remaining, setRemaining] = useState<number | null>(null);
 
@@ -30,12 +31,19 @@ function DailyTimer() {
     return () => clearInterval(id);
   }, []);
 
+  const time = (
+    <span className='font-mono tabular-nums'>
+      {remaining === null ? '--:--:--' : formatTime(remaining)}
+    </span>
+  );
+
+  if (bare) {
+    return time;
+  }
+
   return (
     <p className='text-sm text-foreground/60'>
-      {t('nextLang')}:{' '}
-      <span className='font-mono tabular-nums'>
-        {remaining === null ? '--:--:--' : formatTime(remaining)}
-      </span>
+      {t('nextLang')}: {time}
     </p>
   );
 }

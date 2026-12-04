@@ -2,7 +2,8 @@
   "$schema": "../src/i18n/messages-schema.json",
   "Home": {
     "title": "Adivina el idioma del día",
-    "intro": "Langdle es un reto diario para amantes de los idiomas. Cada día hay un nuevo idioma misterioso: haz un intento y compara su fonología, orden de palabras, sistema de escritura y gramática para acercarte a la respuesta."
+    "intro": "Langdle es un reto diario para amantes de los idiomas. Cada día hay un nuevo idioma misterioso: haz un intento y compara su fonología, orden de palabras, sistema de escritura y gramática para acercarte a la respuesta.",
+    "howItWorks": "Cómo funciona"
   },
   "Metadata": {
     "description": "Langdle es un juego diario de adivinar idiomas, como Wordle pero con idiomas: adivina el idioma del día por su orden de palabras, sonidos, escritura y gramática.",
@@ -592,6 +593,7 @@
   },
   "AccountPage": {
     "title": "Cuenta",
+    "streaks": "Rachas",
     "signOut": "Cerrar sesión",
     "signingOut": "Cerrando sesión...",
     "successSignOut": "Sesión cerrada exitosamente",
@@ -744,6 +746,14 @@
     "features": "Características",
     "firstGuess": "¡Haz tu primer intento!",
     "congrats": "¡Felizidades!",
+    "playStreak": "Racha de juego",
+    "winStreak": "Racha de victorias",
+    "bestStreak": "Mejor: {best}",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "showStats": "Mostrar estadísticas",
+    "hideStats": "Ocultar estadísticas",
+    "streaks": "Rachas",
     "youGuessed": "Adivinaste el idioma {lang}",
     "nextOne": "Mejor suerte en la próxima",
     "theLangWas": "El idioma del día era {lang}",

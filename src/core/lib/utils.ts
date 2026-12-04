@@ -10,6 +10,32 @@ export function getUTCDateString() {
   return now.toISOString().split('T')[0];
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * The current and the longest run of consecutive days among `dates`
+ * (`yyyy-mm-dd`, any order, repeats ignored). The current run is still alive
+ * when its last day is `today` or the day before: today may not be played yet.
+ */
+export function dayStreak(dates: string[], today = getUTCDateString()) {
+  const days = [...new Set(dates)]
+    .map(date => Date.parse(date) / DAY_MS)
+    .sort((a, b) => a - b);
+
+  let run = 0;
+  let best = 0;
+
+  days.forEach((day, i) => {
+    run = i > 0 && day - days[i - 1] === 1 ? run + 1 : 1;
+    best = Math.max(best, run);
+  });
+
+  const last = days.at(-1);
+  const alive = last !== undefined && Date.parse(today) / DAY_MS - last <= 1;
+
+  return { current: alive ? run : 0, best };
+}
+
 export function getRandomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }

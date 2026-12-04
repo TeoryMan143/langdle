@@ -5,6 +5,7 @@ import {
 } from '@/core/database/redis/key-getters';
 import { db } from '@/core/database/relational/config';
 import { gameHistoryTable } from '@/core/database/relational/tables';
+import { dayStreak } from '@/core/lib/utils';
 import type { LangFeatures, LangLocation, Language } from '@/core/types';
 import {
   getLanguageById,
@@ -15,6 +16,7 @@ import type {
   GuessHistoryReq,
   GuessRelation,
   LanguageMatching,
+  Streaks,
 } from './types';
 
 const DAILY_LANG_KEY = 'daylang';
@@ -236,6 +238,32 @@ export async function getGuessesHistory(userId: string) {
       .from(gameHistoryTable)
       .where(eq(gameHistoryTable.userId, userId))
       .orderBy(desc(gameHistoryTable.date));
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+}
+
+/** The user's streaks, from the daily games of their history. */
+export async function getStreaks(userId: string): Promise<Streaks | null> {
+  try {
+    const games = await db
+      .select({
+        date: gameHistoryTable.date,
+        guessed: gameHistoryTable.guessed,
+      })
+      .from(gameHistoryTable)
+      .where(
+        and(
+          eq(gameHistoryTable.userId, userId),
+          eq(gameHistoryTable.type, 'daily'),
+        ),
+      );
+
+    return {
+      play: dayStreak(games.map(game => game.date)),
+      win: dayStreak(games.filter(game => game.guessed).map(game => game.date)),
+    };
   } catch (e) {
     console.error(e);
     return null;

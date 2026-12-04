@@ -251,7 +251,8 @@ core/
                flags.ts          normalizes an uploaded flag to WebP
                flags-config.ts   flag size, upload limits and bucket keys (no sharp: client safe)
                seo.ts            siteUrl and the NO_INDEX metadata
-               countries.ts  fonts.ts  utils.ts (cn, random, dates, getErrorMessage)
+               sound.ts          the win / lose tunes, synthesized with Web Audio
+               countries.ts  fonts.ts  utils.ts (cn, random, dates, dayStreak, getErrorMessage)
   middleware/  cron.ts       guards the Vercel cron endpoints
   schemas/     lang.ts       langDataSchema, the shape of a language (and langManagedFields)
   env.ts       the zod schema of the environment, checked at build (see §6)
@@ -356,6 +357,7 @@ predate the split and stay exactly as the mobile app calls them.
 | GET | `/:id?target=` | — | `{ guessed }` when right, the feature matching otherwise, plus `hints` (`distanceKm` and `bearing` between the closest of their `locations`, `relation`: `genus` / `family` / `none`) when both languages have the data behind them; `target` defaults to the daily language |
 | GET | `/history` | B | the user's games |
 | PUT | `/history` | B | stores a finished game; a daily one once per day (a repeat answers the stored row) |
+| GET | `/streaks` | B | `{ play, win }`, each `{ current, best }`: consecutive days with a finished / won daily game in the history (`current` survives until a whole day is missed). Signed out players keep theirs in the browser (`daily-results` in `localStorage`), counted by the same `dayStreak` |
 | GET | `/jobs/daily` | C | rolls the language of the day |
 
 ### `/api/meta`

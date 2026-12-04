@@ -9,9 +9,20 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/core/components/ui/tooltip';
+import { cn } from '@/core/lib/utils';
 import { usePathname, useRouter } from '@/i18n/navigation';
 
-function RandomLink() {
+/** The random game button: an icon, or a labelled button with `label`. */
+function RandomLink({
+  label,
+  className,
+  variant = 'noShadow',
+}: {
+  label?: string;
+  className?: string;
+  /** `default` has the pressable shadow, like the game's guess button. */
+  variant?: 'noShadow' | 'default';
+}) {
   const router = useRouter();
   const path = usePathname();
   const t = useTranslations('Game');
@@ -32,12 +43,13 @@ function RandomLink() {
                   window.location.reload();
                 }
               }}
-              variant='noShadow'
-              className='text-xs md:text-base'
+              variant={variant}
+              className={cn('text-xs md:text-base', className)}
             />
           }
         >
           <Random />
+          {label}
         </TooltipTrigger>
       </Tooltip>
     </TooltipProvider>

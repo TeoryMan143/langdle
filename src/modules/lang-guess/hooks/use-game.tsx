@@ -1,5 +1,6 @@
 'use client';
 
+import { useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import {
   createContext,
@@ -12,6 +13,7 @@ import {
   useState,
 } from 'react';
 import { toast } from 'sonner';
+import { playTune, primeAudio } from '@/core/lib/sound';
 import { getUTCDateString, randomId } from '@/core/lib/utils';
 import { Language } from '@/core/types';
 import { useGameLog } from '@/modules/game-logs/hooks/use-game-log';
@@ -20,6 +22,7 @@ import type { LangSearchResult, LanguageName } from '@/modules/lang-data/types';
 import { addGameHistory, checkGuess } from '../actions';
 import type { GuessHistoryReq, LanguageGuess } from '../types';
 import { EMPTY_SAVE, MAX_ATTEMPTS, useDaySave } from './use-day-save';
+import { streaksKey, useDailyResults } from './use-streaks';
 
 type UseGameProps = {
   langSearchData: LangSearchResult;
@@ -58,6 +61,8 @@ export const GameProvider = ({
   const langSearchData = useLangSearch({ query });
 
   const [localGuesses, setLocalGuesses] = useDaySave();
+  const [, setDailyResults] = useDailyResults();
+  const queryClient = useQueryClient();
 
   const t = useTranslations('Game');
 
@@ -149,6 +154,16 @@ export const GameProvider = ({
 
     if (res.success && type === 'daily') {
       setLocalGuesses(prev => ({ ...prev, recorded: true }));
+      queryClient.invalidateQueries({ queryKey: streaksKey });
+    }
+  };
+
+  /** The tune, and the day's result for the streaks of this browser. */
+  const finishGame = (won: boolean) => {
+    playTune(won ? 'win' : 'lose');
+
+    if (type === 'daily') {
+      setDailyResults(prev => ({ ...prev, [getUTCDateString()]: won }));
     }
   };
 
@@ -175,6 +190,9 @@ export const GameProvider = ({
       return;
     }
 
+    // The lose tune plays after an await: iOS needs the audio started here.
+    primeAudio();
+
     const attempt = guesses.length + 1;
     const logDetails = { gameId: gameId.current, attempt };
 
@@ -187,6 +205,7 @@ export const GameProvider = ({
         dailyLang: targetLang,
       });
       setHasGuessed(true);
+      finishGame(true);
       logEvent('guess', { ...logDetails, guessLang: selectedLang.id });
       logEvent('win', logDetails);
       await recordGame({ guessed: true, guesses: guesses.length + 1 });
@@ -212,11 +231,13 @@ export const GameProvider = ({
         dailyLang: matching.guessed,
       });
       setHasGuessed(true);
+      finishGame(true);
       logEvent('win', logDetails);
       return;
     }
 
     if (guesses.length === MAX_ATTEMPTS - 1) {
+      finishGame(false);
       logEvent('lose', logDetails);
       await recordGame({ guessed: false, guesses: guesses.length + 1 });
     }

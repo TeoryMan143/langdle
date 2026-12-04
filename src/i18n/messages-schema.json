@@ -11,9 +11,12 @@
         },
         "intro": {
           "type": "string"
+        },
+        "howItWorks": {
+          "type": "string"
         }
       },
-      "required": ["title", "intro"]
+      "required": ["title", "intro", "howItWorks"]
     },
     "Metadata": {
       "type": "object",
@@ -2233,6 +2236,9 @@
         "title": {
           "type": "string"
         },
+        "streaks": {
+          "type": "string"
+        },
         "signOut": {
           "type": "string"
         },
@@ -2338,6 +2344,7 @@
       },
       "required": [
         "title",
+        "streaks",
         "signOut",
         "signingOut",
         "successSignOut",
@@ -2813,6 +2820,30 @@
         "congrats": {
           "type": "string"
         },
+        "playStreak": {
+          "type": "string"
+        },
+        "winStreak": {
+          "type": "string"
+        },
+        "bestStreak": {
+          "type": "string"
+        },
+        "show": {
+          "type": "string"
+        },
+        "hide": {
+          "type": "string"
+        },
+        "showStats": {
+          "type": "string"
+        },
+        "hideStats": {
+          "type": "string"
+        },
+        "streaks": {
+          "type": "string"
+        },
         "youGuessed": {
           "type": "string"
         },
@@ -2862,6 +2893,14 @@
         "features",
         "firstGuess",
         "congrats",
+        "playStreak",
+        "winStreak",
+        "bestStreak",
+        "show",
+        "hide",
+        "showStats",
+        "hideStats",
+        "streaks",
         "youGuessed",
         "nextOne",
         "theLangWas",

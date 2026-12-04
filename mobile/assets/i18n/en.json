@@ -2,7 +2,8 @@
   "$schema": "../src/i18n/messages-schema.json",
   "Home": {
     "title": "Guess the language of the day",
-    "intro": "Langdle is a daily puzzle for language lovers. Every day there is a new mystery language: make a guess and compare its phonology, word order, writing system and grammar to close in on the answer."
+    "intro": "Langdle is a daily puzzle for language lovers. Every day there is a new mystery language: make a guess and compare its phonology, word order, writing system and grammar to close in on the answer.",
+    "howItWorks": "How it works"
   },
   "Metadata": {
     "description": "Langdle is a daily language-guessing game, like Wordle for languages: guess the language of the day from its word order, sounds, writing system and grammar.",
@@ -592,6 +593,7 @@
   },
   "AccountPage": {
     "title": "Account",
+    "streaks": "Streaks",
     "signOut": "Sign out",
     "signingOut": "Signing out",
     "successSignOut": "Signed out successfully",
@@ -744,6 +746,14 @@
     "features": "Features",
     "firstGuess": "Do your first guess!",
     "congrats": "Congratulations!",
+    "playStreak": "Play streak",
+    "winStreak": "Win streak",
+    "bestStreak": "Best: {best}",
+    "show": "Show",
+    "hide": "Hide",
+    "showStats": "Show stats",
+    "hideStats": "Hide stats",
+    "streaks": "Streaks",
     "youGuessed": "You have guessed the language {lang}",
     "nextOne": "Better luck in the next one",
     "theLangWas": "The language of the day was {lang}",

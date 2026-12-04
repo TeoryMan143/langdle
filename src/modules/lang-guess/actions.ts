@@ -3,7 +3,12 @@
 import { actionError, actionSuccess } from '@/core/lib/action';
 import { apiRequest } from '@/core/lib/api-client';
 import type { ActionResult, Language } from '@/core/types';
-import type { GameHistory, GuessHistoryReq, GuessResult } from './types';
+import type {
+  GameHistory,
+  GuessHistoryReq,
+  GuessResult,
+  Streaks,
+} from './types';
 
 export async function checkGuess(
   guessId: string,
@@ -41,6 +46,15 @@ export async function getGameHistory(): Promise<
   ActionResult<GameHistory[], string>
 > {
   const res = await apiRequest<GameHistory[]>('/guess/history', {
+    auth: true,
+    cache: 'no-store',
+  });
+
+  return res.success ? actionSuccess(res.result) : actionError(res.error.key);
+}
+
+export async function getStreaks(): Promise<ActionResult<Streaks, string>> {
+  const res = await apiRequest<Streaks>('/guess/streaks', {
     auth: true,
     cache: 'no-store',
   });

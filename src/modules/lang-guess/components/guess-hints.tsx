@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import Ball from '@/core/components/icons/ball';
 import Check from '@/core/components/icons/check';
 import Xcancel from '@/core/components/icons/x';
+import { cn } from '@/core/lib/utils';
 import type { GuessHints as Hints } from '../types';
 
 const RELATION = {
@@ -16,8 +17,24 @@ const RELATION = {
 const pill =
   'inline-flex items-center gap-1 rounded-base border-2 border-border bg-white px-1.5 py-0.5 text-xs';
 
-/** Distance and direction to the target, and how related the guess is. */
-function GuessHints({ hints }: { hints?: Hints }) {
+/** A folded guess row's card: its hints and its match counts share it. */
+export const FOLDED_CARD =
+  'inline-flex h-8 items-center gap-1.5 rounded-base border-2 border-border bg-secondary-background px-1.5 shadow-shadow md:gap-2 md:px-2';
+
+/**
+ * Distance and direction to the target, and how related the guess is. A
+ * span, so it may sit inside a button (a folded guess row); `card` draws
+ * them as that row's cards instead of small pills.
+ */
+function GuessHints({
+  hints,
+  className,
+  card,
+}: {
+  hints?: Hints;
+  className?: string;
+  card?: boolean;
+}) {
   const t = useTranslations('Game');
   const format = useFormatter();
 
@@ -26,15 +43,19 @@ function GuessHints({ hints }: { hints?: Hints }) {
   }
 
   const relation = hints.relation && RELATION[hints.relation];
+  const item = card ? cn(FOLDED_CARD, 'font-heading text-sm') : pill;
+  const icon = card ? 'size-4' : 'size-3.5';
 
   return (
-    <div className='mt-1.5 flex flex-wrap justify-center gap-1'>
+    <span
+      className={cn('mt-1.5 flex flex-wrap justify-center gap-1', className)}
+    >
       {hints.distanceKm !== undefined && (
-        <span className={pill}>
+        <span className={item}>
           {hints.bearing !== undefined && (
             <ArrowUp
               aria-label={t('hintDirection')}
-              className='size-3.5'
+              className={icon}
               strokeWidth={2.5}
               style={{ transform: `rotate(${hints.bearing}deg)` }}
             />
@@ -43,12 +64,14 @@ function GuessHints({ hints }: { hints?: Hints }) {
         </span>
       )}
       {relation && (
-        <span className={pill}>
-          <relation.Icon className={`size-3 ${relation.tone}`} />
+        <span className={item}>
+          <relation.Icon
+            className={cn(card ? 'size-4' : 'size-3', relation.tone)}
+          />
           {t(relation.key)}
         </span>
       )}
-    </div>
+    </span>
   );
 }
 

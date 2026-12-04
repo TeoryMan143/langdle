@@ -1,6 +1,12 @@
 import { RedirectType, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/core/components/ui/card';
 import { dongle } from '@/core/lib/fonts';
 import { withNext } from '@/core/lib/redirect';
 import { NO_INDEX } from '@/core/lib/seo';
@@ -9,6 +15,7 @@ import DeleteAccountButton from '@/modules/auth/components/delete-account-button
 import SignOutButton from '@/modules/auth/components/signout-button';
 import GameHistory from '@/modules/lang-guess/components/game-history';
 import GameHistorySkeleton from '@/modules/lang-guess/components/game-history-skeleton';
+import Streaks from '@/modules/lang-guess/components/streaks';
 import MyChangeRequests from '@/modules/lang-requests/components/my-change-requests';
 import MyLanguageRequests from '@/modules/lang-requests/components/my-language-requests';
 import MyRequestsSkeleton from '@/modules/lang-requests/components/my-requests-skeleton';
@@ -40,7 +47,7 @@ async function AccountPage() {
        * the app's order: profile, history, requests.
        */}
       <div className='grid gap-6 lg:grid-cols-2'>
-        <div className='lg:col-start-1 lg:row-start-1'>
+        <div className='space-y-6 lg:col-start-1 lg:row-start-1'>
           <AccountData
             user={user}
             actions={
@@ -50,6 +57,14 @@ async function AccountPage() {
               </>
             }
           />
+          <Card>
+            <CardHeader>
+              <CardTitle className='text-2xl'>{t('streaks')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Streaks />
+            </CardContent>
+          </Card>
         </div>
         <div className='relative lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:min-h-144'>
           <Suspense
