@@ -189,7 +189,7 @@ function GuessRow({
                 <span className='font-heading text-lg leading-none'>
                   {matching[match].length}
                 </span>
-                <span className='font-bold'>{tStatus(`${key}.label`)}</span>
+                <span className='font-heading'>{tStatus(`${key}.label`)}</span>
               </motion.span>
             ))}
           </button>
