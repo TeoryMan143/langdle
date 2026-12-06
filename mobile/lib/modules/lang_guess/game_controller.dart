@@ -11,6 +11,7 @@ import '../game_logs/game_log_repository.dart';
 import '../lang_data/lang_repository.dart';
 import 'guess_models.dart';
 import 'guess_repository.dart';
+import 'streak_controller.dart';
 
 enum GameStatus { loading, error, playing, won, lost }
 
@@ -28,6 +29,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     required this._auth,
     this._locale,
     this._logs,
+    this._streaks,
   }) : _guessRepo = guesses {
     WidgetsBinding.instance.addObserver(this);
     start();
@@ -46,6 +48,9 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
 
   /// Reports the game's events (`POST /logs/game`); none without it.
   final GameLogRepository? _logs;
+
+  /// Counts a finished daily game in the streaks; none without it.
+  final StreakController? _streaks;
 
   GameStatus _status = GameStatus.loading;
   Object? _error;
@@ -201,6 +206,14 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
       await _saveDaily();
 
       if (finished) {
+        if (type == GameType.daily) {
+          unawaited(
+            _streaks?.recordDaily(
+              _startedOn ?? utcDateString(),
+              _status == GameStatus.won,
+            ),
+          );
+        }
         unawaited(_saveHistory(target));
       }
 

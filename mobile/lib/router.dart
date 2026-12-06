@@ -24,6 +24,7 @@ import 'modules/lang_guess/guess_models.dart';
 import 'modules/lang_guess/guess_repository.dart';
 import 'modules/lang_guess/history_controller.dart';
 import 'modules/lang_guess/screens/game_screen.dart';
+import 'modules/lang_guess/streak_controller.dart';
 import 'modules/user_profile/profile_controller.dart';
 import 'modules/user_profile/profile_repository.dart';
 
@@ -151,6 +152,7 @@ Widget _game(GameType type) => ChangeNotifierProvider(
     auth: context.read<AuthController>(),
     locale: context.read<LocaleController>(),
     logs: context.read<GameLogRepository>(),
+    streaks: context.read<StreakController>(),
   ),
   child: const GameScreen(),
 );

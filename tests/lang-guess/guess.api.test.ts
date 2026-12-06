@@ -297,6 +297,40 @@ describe('GET /guess/history', () => {
   });
 });
 
+describe('GET /guess/streaks', () => {
+  const daysAgo = (n: number) =>
+    new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10);
+
+  test('requires a session', async () => {
+    const res = await api('GET', '/guess/streaks');
+
+    expect(res.status).toBe(401);
+  });
+
+  test('counts the daily games of the caller only', async () => {
+    const me = await createTestUser();
+    const other = await createTestUser();
+    // Won yesterday and the day before, lost three days ago, none four days ago.
+    await seedHistory(me.user.id, { date: daysAgo(1) });
+    await seedHistory(me.user.id, { date: daysAgo(2) });
+    await seedHistory(me.user.id, { date: daysAgo(3), guessed: false });
+    await seedHistory(me.user.id, { date: daysAgo(5) });
+    await seedHistory(me.user.id, { date: daysAgo(6) });
+    await seedHistory(me.user.id, { date: daysAgo(7) });
+    // A random game does not keep the streak alive.
+    await seedHistory(me.user.id, { date: daysAgo(4), type: 'random' });
+    await seedHistory(other.user.id, { date: daysAgo(4) });
+
+    const res = await api('GET', '/guess/streaks', { token: me.token });
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({
+      play: { current: 3, best: 3 },
+      win: { current: 2, best: 3 },
+    });
+  });
+});
+
 describe('PUT /guess/history', () => {
   const game = {
     type: 'daily',

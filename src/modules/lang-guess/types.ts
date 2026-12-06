@@ -41,6 +41,12 @@ export type LanguageGuess = {
 
 export type GameHistory = InferSelectModel<typeof gameHistoryTable>;
 
+/** Consecutive days of daily games: `current` is 0 once a day is missed. */
+export type Streak = { current: number; best: number };
+
+/** `play` counts days with a finished daily game, `win` days it was won. */
+export type Streaks = { play: Streak; win: Streak };
+
 export type GuessHistoryReq = z.infer<typeof guessHistoryReqSchema>;
 
 /** `GET /api/guess/:id` answers the target itself when the guess is right. */

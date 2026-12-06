@@ -8,8 +8,9 @@ import {
 } from '@/core/components/ui/dialog';
 import { Language } from '@/core/types';
 import LangImage from '@/modules/lang-data/components/lang-image';
+import Streaks from './streaks';
 
-function WinDialog({ lang }: { lang: Language }) {
+function WinDialog({ lang, daily }: { lang: Language; daily: boolean }) {
   const t = useTranslations('Game');
 
   return (
@@ -19,6 +20,7 @@ function WinDialog({ lang }: { lang: Language }) {
         <div className='h-full flex flex-col justify-center items-center gap-2'>
           <p>{t('youGuessed', { lang: lang.name })}</p>
           <LangImage className='h-32 w-auto' code={lang.id} />
+          {daily && <Streaks className='mt-2' />}
         </div>
       </DialogContent>
     </Dialog>
