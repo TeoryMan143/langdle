@@ -159,4 +159,18 @@ Reply with:
 - the notes that were published,
 - with `mobile`, the full path of the AAB and its build number, to upload to
   the Play Console,
-- a reminder that `dev` → `main` is now ready for its PR.
+- a reminder that `dev` → `main` is now ready for its PR,
+- the text of a tweet announcing the release, in a code block so it can be
+  copied as is.
+
+### The tweet
+
+- English, for players, like the notes: lead with the change players will
+  care about most, not a list of everything.
+- At most 280 characters, counting each link as 23 (X shortens every link to
+  that length). Count it before replying.
+- Link the game: `https://langdle.teoryman.cc`. With `mobile`, say the Android
+  app is updated and link
+  `https://github.com/TeoryMan143/langdle/releases/latest`.
+- At most one emoji and no hashtags.
+- A release with nothing a player notices gets no tweet; say so instead.
