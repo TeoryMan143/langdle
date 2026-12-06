@@ -9,7 +9,9 @@ import '../../../core/ui/neo_button.dart';
 import '../../../core/ui/neo_card.dart';
 import '../../../core/ui/neo_dialog.dart';
 import '../../lang_guess/history_controller.dart';
+import '../../lang_guess/streak_controller.dart';
 import '../../lang_guess/widgets/game_history.dart';
+import '../../lang_guess/widgets/streaks.dart';
 import '../../meta/meta_repository.dart';
 import '../../user_profile/profile_controller.dart';
 import '../../user_profile/widgets/profile_languages.dart';
@@ -87,6 +89,7 @@ class AccountScreen extends StatelessWidget {
         auth.refreshUser(),
         context.read<ProfileController>().load(),
         context.read<HistoryController>().load(),
+        context.read<StreakController>().load(),
       ]),
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
@@ -150,6 +153,20 @@ class AccountScreen extends StatelessWidget {
                 const Divider(thickness: Neo.borderWidth),
                 const SizedBox(height: 16),
                 const ProfileLanguages(),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          NeoCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  context.t('AccountPage.streaks'),
+                  style: NeoText.heading(24),
+                ),
+                const SizedBox(height: 16),
+                const DailyStreaks(),
               ],
             ),
           ),

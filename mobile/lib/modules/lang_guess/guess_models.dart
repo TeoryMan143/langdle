@@ -158,3 +158,39 @@ class GameRecord {
     'guessed': guessed,
   };
 }
+
+/// A run of consecutive days: the one still going and the longest ever.
+class Streak {
+  const Streak({required this.current, required this.best});
+
+  factory Streak.fromJson(Map<String, dynamic> json) => Streak(
+    current: (json['current'] as num).toInt(),
+    best: (json['best'] as num).toInt(),
+  );
+
+  static const none = Streak(current: 0, best: 0);
+
+  final int current;
+  final int best;
+
+  @override
+  bool operator ==(Object other) =>
+      other is Streak && other.current == current && other.best == best;
+
+  @override
+  int get hashCode => Object.hash(current, best);
+}
+
+/// The daily game's streaks (`GET /api/guess/streaks`): days played and days
+/// won.
+class Streaks {
+  const Streaks({required this.play, required this.win});
+
+  factory Streaks.fromJson(Map<String, dynamic> json) => Streaks(
+    play: Streak.fromJson(json['play'] as Map<String, dynamic>),
+    win: Streak.fromJson(json['win'] as Map<String, dynamic>),
+  );
+
+  final Streak play;
+  final Streak win;
+}

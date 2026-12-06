@@ -13,6 +13,7 @@ import '../guess_models.dart';
 import '../widgets/daily_timer.dart';
 import '../widgets/guess_search.dart';
 import '../widgets/guesses_list.dart';
+import '../widgets/streaks.dart';
 
 /// A whole game screen, daily or random, driven by the [GameController]
 /// above it.
@@ -68,6 +69,8 @@ class GameScreen extends StatelessWidget {
             if (game.type == GameType.daily) ...[
               const SizedBox(height: 8),
               Center(child: DailyTimer(onReset: game.refreshIfNewDay)),
+              const SizedBox(height: 16),
+              const DailyStreaks(),
             ],
             const SizedBox(height: 20),
             const GuessesList(),
@@ -105,6 +108,10 @@ class GameScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           LangFlag(target.id, width: 192, height: 128),
+          if (game.type == GameType.daily) ...[
+            const SizedBox(height: 16),
+            const DailyStreaks(),
+          ],
         ],
       ),
     );

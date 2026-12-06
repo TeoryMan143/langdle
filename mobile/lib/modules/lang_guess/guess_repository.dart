@@ -38,6 +38,11 @@ class GuessRepository {
     await _api.put('/guess/history', body: record.toRequest());
     historyChanges.value++;
   }
+
+  /// The signed in user's daily streaks, from their history.
+  Future<Streaks> streaks() async => Streaks.fromJson(
+    await _api.get('/guess/streaks') as Map<String, dynamic>,
+  );
 }
 
 /// Progress of today's daily game, so leaving the app does not reset it (the
@@ -119,6 +124,35 @@ class DailySaveStore {
   Future<void> write(DailySave save) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_key, jsonEncode(save.toJson()));
+  }
+}
+
+/// Every daily game finished on this device, `yyyy-mm-dd` → won: the
+/// streaks of a signed out player (the web's `daily-results` in
+/// `localStorage`).
+class DailyResultsStore {
+  const DailyResultsStore();
+
+  static const _key = 'daily-results';
+
+  Future<Map<String, bool>> read() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_key);
+
+    if (raw == null) return {};
+
+    try {
+      return (jsonDecode(raw) as Map<String, dynamic>).cast<String, bool>();
+    } catch (_) {
+      await prefs.remove(_key);
+      return {};
+    }
+  }
+
+  Future<void> write(String date, bool won) async {
+    final results = await read();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_key, jsonEncode({...results, date: won}));
   }
 }
 

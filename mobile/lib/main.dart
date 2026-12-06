@@ -13,6 +13,7 @@ import 'modules/game_logs/game_log_repository.dart';
 import 'modules/lang_data/lang_repository.dart';
 import 'modules/lang_guess/daily_save_sync.dart';
 import 'modules/lang_guess/guess_repository.dart';
+import 'modules/lang_guess/streak_controller.dart';
 import 'modules/lang_permissions/permission_repository.dart';
 import 'modules/meta/meta_repository.dart';
 import 'modules/user_profile/profile_repository.dart';
@@ -97,6 +98,9 @@ class _LangdleAppState extends State<LangdleApp> {
         Provider(create: (_) => ProfileRepository(api)),
         Provider.value(value: _saves),
         Provider(create: (_) => GameLogRepository(api, locale: widget.locale)),
+        ChangeNotifierProvider(
+          create: (_) => StreakController(auth: widget.auth, guesses: _guesses),
+        ),
       ],
       child: Consumer<LocaleController>(
         builder: (context, locale, _) => MaterialApp.router(

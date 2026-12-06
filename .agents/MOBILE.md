@@ -157,6 +157,13 @@ tab.
 - **Finished games go to the history** (`PUT /guess/history`) when signed in,
   from `GameController`, with the web's counts: the misses plus the right
   guess. `GuessRepository.historyChanges` reloads an open history.
+- **Streaks** (`StreakController`, app-wide like the web's `useStreaks`): signed
+  in from `GET /guess/streaks`, reloaded on `historyChanges` and on sign in or
+  out; signed out from the finished daily games kept on the device
+  (`daily-results` in `shared_preferences`, `yyyy-mm-dd` → won, the web's
+  `localStorage` key). `dayStreak` is a port of the web's, with the same cases
+  in `test/streak_test.dart` as in `tests/core/streak.test.ts`. They show under
+  the daily timer, in the daily result dialog and on the account.
 - **Permission links** (`/addpermission?token=`, also with a locale prefix)
   open `AddPermissionScreen` in the account tab, which claims the token. The
   guard is `routeRedirect` in `router.dart`: signed out, the link goes to
