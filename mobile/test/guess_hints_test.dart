@@ -51,6 +51,38 @@ void main() {
     expect(restored.hints!.relation, GuessRelation.none);
   });
 
+  group('visibleHints', () {
+    const hints = GuessHints(
+      distanceKm: 1053,
+      bearing: 207,
+      relation: GuessRelation.genus,
+    );
+
+    test('no hint shows before it is traded for', () {
+      expect(visibleHints(hints, const {}, 3).isEmpty, isTrue);
+    });
+
+    test('a traded hint shows from the guess it was traded on, and after', () {
+      const unlocks = {HintKind.location: 1, HintKind.family: 2};
+
+      expect(visibleHints(hints, unlocks, 0).isEmpty, isTrue);
+
+      final located = visibleHints(hints, unlocks, 1);
+      expect(located.distanceKm, 1053);
+      expect(located.bearing, 207);
+      expect(located.relation, isNull);
+
+      expect(visibleHints(hints, unlocks, 4).relation, GuessRelation.genus);
+      expect(visibleHints(hints, unlocks, 4).distanceKm, 1053);
+    });
+
+    test('a guess without hints shows none, traded or not', () {
+      const unlocks = {HintKind.location: 0, HintKind.family: 0};
+
+      expect(visibleHints(null, unlocks, 1).isEmpty, isTrue);
+    });
+  });
+
   test('groupDigits writes distances the way each locale does', () {
     expect(groupDigits(1053, 'en'), '1,053');
     expect(groupDigits(1053, 'pt'), '1.053');

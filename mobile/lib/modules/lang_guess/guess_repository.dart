@@ -55,6 +55,7 @@ class DailySave {
     required this.won,
     this.gameId,
     this.recorded = false,
+    this.unlocks = const {},
   });
 
   factory DailySave.fromJson(Map<String, dynamic> json) => DailySave(
@@ -68,6 +69,11 @@ class DailySave {
     won: json['won'] as bool,
     gameId: json['gameId'] as String?,
     recorded: json['recorded'] as bool? ?? false,
+    unlocks: {
+      for (final MapEntry(:key, :value)
+          in (json['unlocks'] as Map<String, dynamic>? ?? const {}).entries)
+        ?HintKind.values.asNameMap()[key]: (value as num).toInt(),
+    },
   );
 
   /// UTC date (`yyyy-mm-dd`) the game belongs to.
@@ -83,6 +89,9 @@ class DailySave {
   /// is imported on sign-in exactly once ([DailySaveSync]).
   final bool recorded;
 
+  /// The hints traded for an attempt (none in saves from before them).
+  final HintUnlocks unlocks;
+
   DailySave copyWith({bool? recorded}) => DailySave(
     date: date,
     targetId: targetId,
@@ -90,6 +99,7 @@ class DailySave {
     won: won,
     gameId: gameId,
     recorded: recorded ?? this.recorded,
+    unlocks: unlocks,
   );
 
   Map<String, dynamic> toJson() => {
@@ -99,6 +109,9 @@ class DailySave {
     'won': won,
     'gameId': ?gameId,
     'recorded': recorded,
+    'unlocks': {
+      for (final MapEntry(:key, :value) in unlocks.entries) key.name: value,
+    },
   };
 }
 

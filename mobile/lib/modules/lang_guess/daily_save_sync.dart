@@ -57,8 +57,8 @@ class DailySaveSync {
 /// no finished game of today, or one already in a history. The winning guess
 /// is not among the saved guesses, so a win counts one more.
 GameRecord? unrecordedGame(DailySave save, [DateTime? now]) {
-  final finished =
-      save.won || save.guesses.length >= GameController.maxAttempts;
+  final spent = save.guesses.length + save.unlocks.length;
+  final finished = save.won || spent >= GameController.maxAttempts;
 
   if (save.recorded || !finished || save.date != utcDateString(now)) {
     return null;
@@ -67,7 +67,7 @@ GameRecord? unrecordedGame(DailySave save, [DateTime? now]) {
   return GameRecord(
     type: GameType.daily,
     targetLang: save.targetId,
-    guesses: save.guesses.length + (save.won ? 1 : 0),
+    guesses: spent + (save.won ? 1 : 0),
     guessed: save.won,
   );
 }

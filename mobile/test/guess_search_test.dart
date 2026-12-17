@@ -7,6 +7,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:langdle_app/core/api/api_client.dart';
 import 'package:langdle_app/core/i18n/translations.dart';
+import 'package:langdle_app/core/models/language.dart';
+import 'package:langdle_app/core/ui/neo_button.dart';
 import 'package:langdle_app/modules/auth/auth_controller.dart';
 import 'package:langdle_app/modules/auth/auth_repository.dart';
 import 'package:langdle_app/modules/lang_data/lang_repository.dart';
@@ -33,9 +35,16 @@ final _languages = [
 ApiClient _fakeApi() => ApiClient(
   baseUrl: 'http://test',
   client: MockClient((request) async {
-    final body = switch (request.url.path) {
+    final path = request.url.path;
+    final body = switch (path) {
       '/api/lang/random' => _languages.first,
       '/api/lang/names' => _languages,
+      // Every other guess misses the target.
+      _ when path.startsWith('/api/guess/') => {
+        'correct': <String>[],
+        'partial': <String>[],
+        'incorrect': <String>[],
+      },
       _ => null,
     };
 
@@ -118,5 +127,37 @@ void main() {
     expect(field.controller!.text, 'Language 1');
     expect(field.focusNode!.hasFocus, isFalse);
     expect(find.text('Language 3'), findsNothing);
+  });
+
+  testWidgets('a claimed hint stays in place, checked and disabled', (
+    tester,
+  ) async {
+    await _pumpGame(tester);
+    final game = tester.element(find.byType(GameScreen)).read<GameController>();
+    game.select(const LanguageName(id: 'l1', name: 'Language 1'));
+    await tester.runAsync(game.guess);
+    await tester.pumpAndSettle();
+
+    NeoButton hintButton() => tester.widget<NeoButton>(
+      find.ancestor(
+        of: find.text('Location hint'),
+        matching: find.byType(NeoButton),
+      ),
+    );
+    final before = tester.getTopLeft(find.text('Family hint'));
+
+    await tester.tap(find.text('Location hint'));
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pumpAndSettle();
+
+    expect(hintButton().onPressed, isNull);
+    expect(
+      find.descendant(
+        of: find.byWidget(hintButton()),
+        matching: find.byIcon(Icons.check_rounded),
+      ),
+      findsOneWidget,
+    );
+    expect(tester.getTopLeft(find.text('Family hint')), before);
   });
 }

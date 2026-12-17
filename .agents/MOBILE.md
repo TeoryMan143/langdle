@@ -119,10 +119,13 @@ A widget used by more than one module moves to `core/ui/`, a model to
    anything secret go in the platform keychain (`flutter_secure_storage`),
    never in `shared_preferences`.
 10. **Game rules match the web.** Same attempt limit (`GameController.maxAttempts`
-    and `MAX_ATTEMPTS` in `use-game.tsx`), the daily language rolls at 00:00
-    UTC, the matching order is correct, partial, then incorrect, and a wrong
-    guess shows the `hints` the API answers (distance, direction, relation)
-    under its name. Change both clients together.
+    and `MAX_ATTEMPTS` in `use-day-save.ts`), the daily language rolls at 00:00
+    UTC, the matching order is correct, partial, then incorrect. The `hints`
+    the API answers are hidden until traded for: the location hint (distance,
+    direction) and the family hint (relation) cost one attempt each, need a
+    guess, never take the last attempt, and show from the latest guess on
+    (`visibleHints` in both clients). Traded hints count as attempts, in the
+    history too. Change both clients together.
 
 ## Auth
 
