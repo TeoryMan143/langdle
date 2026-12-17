@@ -45,7 +45,7 @@
       "dailyLabel": "Modo diário",
       "dailyValue": "Um alvo compartilhado",
       "guessesLabel": "Limite de tentativas",
-      "guessesValue": "Cinco tentativas",
+      "guessesValue": "Seis tentativas",
       "modesLabel": "Versões do jogo",
       "modesValue": "Diário e aleatório"
     },
@@ -53,7 +53,7 @@
       "eyebrow": "Uma rodada em prática",
       "title": "Como um palpite aparece",
       "copy": "Cada palpite é dividido traço por traço. O painel mostra se você coincidiu exatamente, se foi uma correspondência parcial ou se o traço não aparece.",
-      "attempt": "Palpite 1 de 5",
+      "attempt": "Palpite 1 de 6",
       "note": "O mesmo padrão de retorno aparece tanto no modo diário quanto no modo aleatório."
     },
     "status": {
@@ -89,8 +89,8 @@
     },
     "hints": {
       "eyebrow": "Além dos traços",
-      "title": "Dicas em cada palpite errado",
-      "copy": "Abaixo de cada palpite errado, o tabuleiro também mostra onde o idioma alvo é falado e quão aparentado ele é com o seu palpite.",
+      "title": "Dicas em troca de uma tentativa",
+      "copy": "Depois de um palpite errado, você pode trocar uma tentativa pela dica de localização e outra pela de família. Cada uma aparece abaixo do seu último palpite e de todos os seguintes, mostrando onde o idioma alvo é falado e quão aparentado ele é com o seu palpite.",
       "distance": {
         "label": "Distância e direção",
         "copy": "Quantos quilômetros separam o seu palpite do alvo, e uma seta apontando para ele. Um idioma pode ser falado em vários lugares, então a distância é medida entre os dois pontos mais próximos dos dois idiomas: o português e o espanhol ficam perto por Portugal e Espanha, embora ambos também sejam falados por toda a América."
@@ -764,7 +764,11 @@
     "hintDistance": "{km} km",
     "hintSameGenus": "Mesmo ramo",
     "hintSameFamily": "Mesma família",
-    "hintOtherFamily": "Outra família"
+    "hintOtherFamily": "Outra família",
+    "unlockLocation": "Dica de localização",
+    "unlockFamily": "Dica de família",
+    "hintClaimed": "obtida",
+    "unlockCost": "Cada dica custa uma tentativa e aparece a partir do seu último palpite."
   },
   "Exonyms": {
     "aa": "afar",

@@ -19,9 +19,9 @@ import {
 import { cn } from '@/core/lib/utils';
 import LangImage from '@/modules/lang-data/components/lang-image';
 import { useGame } from '../hooks/use-game';
-import type { LanguageGuess } from '../types';
+import type { GuessHints as GuessHintsData, LanguageGuess } from '../types';
 import Feature from './feature';
-import GuessHints, { FOLDED_CARD } from './guess-hints';
+import GuessHints, { FOLDED_CARD, visibleHints } from './guess-hints';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -36,7 +36,7 @@ const containerVariants = {
 function GuessesTable() {
   const t = useTranslations('Game');
 
-  const { guesses } = useGame();
+  const { guesses, unlocks } = useGame();
 
   return (
     <Table>
@@ -61,6 +61,7 @@ function GuessesTable() {
           <GuessRow
             key={guess.id}
             guess={guess}
+            hints={visibleHints(guess.matching.hints, unlocks, i)}
             latest={i === guesses.length - 1}
           />
         ))}
@@ -93,9 +94,11 @@ const MOVE = { layout: 'position', transition: { duration: 0.35 } } as const;
  */
 function GuessRow({
   guess,
+  hints: shownHints,
   latest,
 }: {
   guess: LanguageGuess;
+  hints: GuessHintsData;
   latest: boolean;
 }) {
   const t = useTranslations('Game');
@@ -118,7 +121,7 @@ function GuessRow({
   const hints = (
     <motion.span layoutId={`${id}-hints`} {...MOVE} className='block'>
       <GuessHints
-        hints={matching.hints}
+        hints={shownHints}
         card={!open}
         className={cn(!open && 'mt-0 justify-start gap-2 md:gap-2.5')}
       />

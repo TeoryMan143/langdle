@@ -7,9 +7,13 @@ import { useLocalStorage } from 'usehooks-ts';
 import { getUTCDateString } from '@/core/lib/utils';
 import { useAuth } from '@/modules/auth/hooks/use-auth';
 import { addGameHistory } from '../actions';
-import type { GuessHistoryReq, SavedGuesses } from '../types';
+import type { GuessHistoryReq, HintUnlocks, SavedGuesses } from '../types';
 
-export const MAX_ATTEMPTS = 5;
+export const MAX_ATTEMPTS = 6;
+
+/** Attempts used: the wrong guesses plus the hints traded for one each. */
+export const spentAttempts = (guesses: unknown[], unlocks: HintUnlocks = {}) =>
+  guesses.length + Object.keys(unlocks).length;
 
 export const EMPTY_SAVE: SavedGuesses = {
   date: 'invalid',
@@ -28,9 +32,10 @@ export function useDaySave() {
  * finished game of today, or one already in a history. The winning guess is
  * not among the saved guesses, so a win counts one more.
  */
-function unrecordedGame(save: SavedGuesses): GuessHistoryReq | null {
+export function unrecordedGame(save: SavedGuesses): GuessHistoryReq | null {
   const won = save.dailyLang !== null;
-  const finished = won || save.guesses.length >= MAX_ATTEMPTS;
+  const spent = spentAttempts(save.guesses, save.unlocks);
+  const finished = won || spent >= MAX_ATTEMPTS;
 
   if (
     save.recorded ||
@@ -44,7 +49,7 @@ function unrecordedGame(save: SavedGuesses): GuessHistoryReq | null {
   return {
     type: 'daily',
     targetLang: save.targetId,
-    guesses: save.guesses.length + (won ? 1 : 0),
+    guesses: spent + (won ? 1 : 0),
     guessed: won,
   };
 }

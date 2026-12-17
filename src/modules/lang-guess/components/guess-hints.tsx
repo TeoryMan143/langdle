@@ -6,7 +6,7 @@ import Ball from '@/core/components/icons/ball';
 import Check from '@/core/components/icons/check';
 import Xcancel from '@/core/components/icons/x';
 import { cn } from '@/core/lib/utils';
-import type { GuessHints as Hints } from '../types';
+import type { GuessHints as Hints, HintUnlocks } from '../types';
 
 const RELATION = {
   genus: { key: 'hintSameGenus', Icon: Check, tone: 'text-main' },
@@ -20,6 +20,26 @@ const pill =
 /** A folded guess row's card: its hints and its match counts share it. */
 export const FOLDED_CARD =
   'inline-flex h-8 items-center gap-1.5 rounded-base border-2 border-border bg-secondary-background px-1.5 shadow-shadow md:gap-2 md:px-2';
+
+/**
+ * The part of the `index`-th guess's hints the player traded for: each hint
+ * shows from the guess it was unlocked on.
+ */
+export function visibleHints(
+  hints: Hints | undefined,
+  unlocks: HintUnlocks,
+  index: number,
+): Hints {
+  const shows = (from?: number) => from !== undefined && index >= from;
+
+  return {
+    ...(shows(unlocks.location) && {
+      distanceKm: hints?.distanceKm,
+      bearing: hints?.bearing,
+    }),
+    ...(shows(unlocks.family) && { relation: hints?.relation }),
+  };
+}
 
 /**
  * Distance and direction to the target, and how related the guess is. A

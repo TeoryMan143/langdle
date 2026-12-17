@@ -13,6 +13,7 @@ import { useGame } from '../hooks/use-game';
 import AttemptsLeft from './attempts-left';
 import FailDialog from './fail-dialog';
 import GuessesTable from './guesses-table';
+import HintUnlocks from './hint-unlocks';
 import QueryRes from './query-res';
 import RandomLink from './random-link';
 import StatsBar from './stats-bar';
@@ -25,8 +26,11 @@ function Game() {
 
   const {
     MAX_ATTEMPTS,
-    targetLang,
+    attemptsLeft,
     guesses,
+    unlocks,
+    unlockHint,
+    targetLang,
     queryError,
     setQuery,
     setSelectedLang,
@@ -39,8 +43,8 @@ function Game() {
   return (
     <div className='relative flex flex-col items-center gap-4 w-full'>
       {hasGuessed && <WinDialog lang={targetLang} daily={type === 'daily'} />}
-      {!hasGuessed && guesses.length >= 5 && <FailDialog lang={targetLang} />}
-      {MAX_ATTEMPTS - guesses.length === 0 || hasGuessed ? (
+      {!hasGuessed && attemptsLeft <= 0 && <FailDialog lang={targetLang} />}
+      {attemptsLeft <= 0 || hasGuessed ? (
         <div className='text-foreground/70 flex justify-center items-center gap-2'>
           <p>{type === 'daily' ? t('dailyLang') : t('randomLang')}:</p>
           <LangImage code={targetLang.id} />
@@ -49,7 +53,14 @@ function Game() {
           </p>
         </div>
       ) : (
-        <AttemptsLeft left={MAX_ATTEMPTS - guesses.length} max={MAX_ATTEMPTS} />
+        <>
+          <AttemptsLeft left={attemptsLeft} max={MAX_ATTEMPTS} />
+          <HintUnlocks
+            unlocks={unlocks}
+            canUnlock={guesses.length > 0 && attemptsLeft > 1}
+            onUnlock={unlockHint}
+          />
+        </>
       )}
       <div className='relative flex flex-col items-center gap-4 w-full'>
         {type === 'daily' && (

@@ -20,8 +20,18 @@ import { useGameLog } from '@/modules/game-logs/hooks/use-game-log';
 import { useLangSearch } from '@/modules/lang-data/hooks/use-lang-search';
 import type { LangSearchResult, LanguageName } from '@/modules/lang-data/types';
 import { addGameHistory, checkGuess } from '../actions';
-import type { GuessHistoryReq, LanguageGuess } from '../types';
-import { EMPTY_SAVE, MAX_ATTEMPTS, useDaySave } from './use-day-save';
+import type {
+  GuessHistoryReq,
+  HintKind,
+  HintUnlocks,
+  LanguageGuess,
+} from '../types';
+import {
+  EMPTY_SAVE,
+  MAX_ATTEMPTS,
+  spentAttempts,
+  useDaySave,
+} from './use-day-save';
 import { streaksKey, useDailyResults } from './use-streaks';
 
 type UseGameProps = {
@@ -33,6 +43,9 @@ type UseGameProps = {
   queryError: string | null;
   handleGuess: () => Promise<string | number | undefined>;
   MAX_ATTEMPTS: number;
+  attemptsLeft: number;
+  unlocks: HintUnlocks;
+  unlockHint: (kind: HintKind) => void;
   setSelectedLang: Dispatch<SetStateAction<LanguageName | null>>;
   selectedLang: LanguageName | null;
   inputRef: RefObject<HTMLInputElement | null>;
@@ -67,6 +80,9 @@ export const GameProvider = ({
   const t = useTranslations('Game');
 
   const [guesses, setGuesses] = useState<LanguageGuess[]>([]);
+  const [unlocks, setUnlocks] = useState<HintUnlocks>({});
+  const spent = spentAttempts(guesses, unlocks);
+  const attemptsLeft = MAX_ATTEMPTS - spent;
   const [selectedLang, setSelectedLang] = useState<LanguageName | null>(null);
   const [queryError, setQueryError] = useState<string | null>(null);
   const [hasGuessed, setHasGuessed] = useState(false);
@@ -96,12 +112,15 @@ export const GameProvider = ({
 
     if (resumes) {
       setGuesses(localGuesses.guesses);
+      setUnlocks(localGuesses.unlocks ?? {});
       setHasGuessed(localGuesses.dailyLang !== null);
     } else {
       setLocalGuesses(EMPTY_SAVE);
     }
 
-    const attempts = resumes ? localGuesses.guesses.length : 0;
+    const attempts = resumes
+      ? spentAttempts(localGuesses.guesses, localGuesses.unlocks)
+      : 0;
     const finished =
       resumes && (localGuesses.dailyLang !== null || attempts >= MAX_ATTEMPTS);
 
@@ -124,12 +143,20 @@ export const GameProvider = ({
           targetId: targetLang.id,
           gameId: gameId.current,
           guesses,
+          unlocks,
           dailyLang: null,
           recorded: prev.recorded,
         }));
       }
     }
-  }, [guesses, setLocalGuesses, localGuesses.dailyLang, targetLang.id, type]);
+  }, [
+    guesses,
+    unlocks,
+    setLocalGuesses,
+    localGuesses.dailyLang,
+    targetLang.id,
+    type,
+  ]);
 
   useEffect(() => {
     if (inputRef.current && selectedLang) {
@@ -167,8 +194,20 @@ export const GameProvider = ({
     }
   };
 
+  /**
+   * Trades one attempt for a hint, shown from the latest guess on. Never the
+   * last attempt: the game would be lost without a guess to end it.
+   */
+  const unlockHint = (kind: HintKind) => {
+    if (hasGuessed || !guesses.length || kind in unlocks || attemptsLeft <= 1) {
+      return;
+    }
+
+    setUnlocks(prev => ({ ...prev, [kind]: guesses.length - 1 }));
+  };
+
   const handleGuess = async () => {
-    if (guesses.length >= MAX_ATTEMPTS) {
+    if (attemptsLeft <= 0) {
       return toast.error(t('noAttemptsLeft'));
     }
 
@@ -193,7 +232,7 @@ export const GameProvider = ({
     // The lose tune plays after an await: iOS needs the audio started here.
     primeAudio();
 
-    const attempt = guesses.length + 1;
+    const attempt = spent + 1;
     const logDetails = { gameId: gameId.current, attempt };
 
     if (selectedLang.id === targetLang.id) {
@@ -202,13 +241,14 @@ export const GameProvider = ({
         targetId: targetLang.id,
         gameId: gameId.current,
         guesses,
+        unlocks,
         dailyLang: targetLang,
       });
       setHasGuessed(true);
       finishGame(true);
       logEvent('guess', { ...logDetails, guessLang: selectedLang.id });
       logEvent('win', logDetails);
-      await recordGame({ guessed: true, guesses: guesses.length + 1 });
+      await recordGame({ guessed: true, guesses: attempt });
       return;
     }
 
@@ -228,6 +268,7 @@ export const GameProvider = ({
         targetId: targetLang.id,
         gameId: gameId.current,
         guesses,
+        unlocks,
         dailyLang: matching.guessed,
       });
       setHasGuessed(true);
@@ -236,10 +277,10 @@ export const GameProvider = ({
       return;
     }
 
-    if (guesses.length === MAX_ATTEMPTS - 1) {
+    if (attemptsLeft === 1) {
       finishGame(false);
       logEvent('lose', logDetails);
-      await recordGame({ guessed: false, guesses: guesses.length + 1 });
+      await recordGame({ guessed: false, guesses: attempt });
     }
 
     const { id, name, exonym } = selectedLang;
@@ -259,6 +300,9 @@ export const GameProvider = ({
     queryError,
     handleGuess,
     MAX_ATTEMPTS,
+    attemptsLeft,
+    unlocks,
+    unlockHint,
     setSelectedLang,
     selectedLang,
     inputRef,

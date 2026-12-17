@@ -45,7 +45,7 @@
       "dailyLabel": "Modo diario",
       "dailyValue": "Un objetivo compartido",
       "guessesLabel": "Límite de intentos",
-      "guessesValue": "Cinco intentos",
+      "guessesValue": "Seis intentos",
       "modesLabel": "Versiones del juego",
       "modesValue": "Diario y aleatorio"
     },
@@ -53,7 +53,7 @@
       "eyebrow": "Una ronda en práctica",
       "title": "Cómo se ve un intento",
       "copy": "Cada intento se divide rasgo por rasgo. El tablero muestra si coincidiste exactamente, si fue una coincidencia parcial o si no aparece.",
-      "attempt": "Intento 1 de 5",
+      "attempt": "Intento 1 de 6",
       "note": "El mismo patrón de respuesta aparece tanto en el modo diario como en el modo aleatorio."
     },
     "status": {
@@ -89,8 +89,8 @@
     },
     "hints": {
       "eyebrow": "Más allá de los rasgos",
-      "title": "Pistas en cada intento fallido",
-      "copy": "Debajo de cada intento fallido, el tablero también te dice dónde se habla el idioma objetivo y qué tan emparentado está con tu intento.",
+      "title": "Pistas a cambio de un intento",
+      "copy": "Tras un intento fallido puedes cambiar un intento por la pista de ubicación y otro por la de familia. Cada una aparece bajo tu último intento y todos los siguientes, y te dice dónde se habla el idioma objetivo y qué tan emparentado está con tu intento.",
       "distance": {
         "label": "Distancia y dirección",
         "copy": "Cuántos kilómetros separan tu intento del objetivo, y una flecha que apunta hacia él. Un idioma puede hablarse en varios lugares, así que la distancia se mide entre los dos puntos más cercanos de ambos idiomas: el portugués y el español están cerca por Portugal y España, aunque los dos también se hablan en toda América."
@@ -764,7 +764,11 @@
     "hintDistance": "{km} km",
     "hintSameGenus": "Misma rama",
     "hintSameFamily": "Misma familia",
-    "hintOtherFamily": "Otra familia"
+    "hintOtherFamily": "Otra familia",
+    "unlockLocation": "Pista de ubicación",
+    "unlockFamily": "Pista de familia",
+    "hintClaimed": "obtenida",
+    "unlockCost": "Cada pista cuesta un intento y se muestra desde tu último intento."
   },
   "Exonyms": {
     "aa": "afar",

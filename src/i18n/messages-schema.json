@@ -2876,6 +2876,18 @@
         },
         "hintOtherFamily": {
           "type": "string"
+        },
+        "unlockLocation": {
+          "type": "string"
+        },
+        "unlockFamily": {
+          "type": "string"
+        },
+        "hintClaimed": {
+          "type": "string"
+        },
+        "unlockCost": {
+          "type": "string"
         }
       },
       "required": [
@@ -2911,7 +2923,11 @@
         "hintDistance",
         "hintSameGenus",
         "hintSameFamily",
-        "hintOtherFamily"
+        "hintOtherFamily",
+        "unlockLocation",
+        "unlockFamily",
+        "hintClaimed",
+        "unlockCost"
       ]
     },
     "Exonyms": {
