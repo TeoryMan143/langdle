@@ -167,6 +167,9 @@ tab.
   `localStorage` key). `dayStreak` is a port of the web's, with the same cases
   in `test/streak_test.dart` as in `tests/core/streak.test.ts`. They show under
   the daily timer, in the daily result dialog and on the account.
+- **The sign up hint** (`SignUpHint`, the web's): a tooltip over the account
+  tab, opened by `showSignUpHint` when a signed out player closes the result
+  dialog. Once per device (`signup-hint-seen` in `shared_preferences`).
 - **Permission links** (`/addpermission?token=`, also with a locale prefix)
   open `AddPermissionScreen` in the account tab, which claims the token. The
   guard is `routeRedirect` in `router.dart`: signed out, the link goes to

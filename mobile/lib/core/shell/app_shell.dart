@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../modules/auth/widgets/signup_hint.dart';
 import '../i18n/translations.dart';
 import '../theme/tokens.dart';
 import '../ui/neo_button.dart';
@@ -183,7 +184,10 @@ class _BottomBar extends StatelessWidget {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(tab.icon, color: NeoColors.foreground),
+                            if (tab == _tabs.last)
+                              SignUpHint(child: _icon(tab.icon))
+                            else
+                              _icon(tab.icon),
                             const SizedBox(height: 2),
                             Text(
                               context.t(tab.label),
@@ -208,4 +212,6 @@ class _BottomBar extends StatelessWidget {
       ),
     );
   }
+
+  Widget _icon(IconData icon) => Icon(icon, color: NeoColors.foreground);
 }

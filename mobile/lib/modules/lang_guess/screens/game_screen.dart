@@ -10,6 +10,7 @@ import '../../../core/ui/async_view.dart';
 import '../../../core/ui/lang_flag.dart';
 import '../../../core/ui/neo_button.dart';
 import '../../../core/ui/neo_dialog.dart';
+import '../../auth/widgets/signup_hint.dart';
 import '../game_controller.dart';
 import '../guess_models.dart';
 import '../widgets/daily_timer.dart';
@@ -83,11 +84,11 @@ class GameScreen extends StatelessWidget {
     };
   }
 
-  void _showResult(
+  Future<void> _showResult(
     BuildContext context,
     GuessOutcome outcome,
     GameController game,
-  ) {
+  ) async {
     final target = game.target;
 
     if (target == null ||
@@ -98,7 +99,7 @@ class GameScreen extends StatelessWidget {
     final won = outcome == GuessOutcome.won;
     final t = context.read<LocaleController>().t;
 
-    showNeoDialog(
+    await showNeoDialog(
       context,
       title: t(won ? 'Game.congrats' : 'Game.nextOne'),
       child: Column(
@@ -118,6 +119,7 @@ class GameScreen extends StatelessWidget {
         ],
       ),
     );
+    await showSignUpHint();
   }
 }
 
