@@ -244,7 +244,7 @@ their placeholders, or the OS will not verify the links.
 `GameController` reports its events through `GameLogRepository`
 (`POST /logs/game`, the web's `game-logs` module): `start` when a game loads
 that is not over (a resumed daily one with `resumed` and its attempts), every
-`guess` and the `win` or `lose`. The `gameId` lives in the daily save, so a
+`guess`, every `hint` traded for and the `win` or `lose`. The `gameId` lives in the daily save, so a
 resumed game keeps it. The repository adds the device details (platform,
 locale, time zone, screen) and a `visitor-id` kept in `shared_preferences`;
 the API reads the IP and the user agent from the request. It never throws: a

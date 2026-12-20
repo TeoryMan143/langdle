@@ -157,6 +157,28 @@ void main() {
       controller.dispose();
     });
 
+    test('a traded hint is reported with the attempt it used', () async {
+      final api = logApi();
+      final controller = game(api, GameType.random);
+      for (var i = 0; i < 5; i++) {
+        await _settle();
+      }
+
+      await controller.unlockHint(HintKind.family); // Refused: no guess yet.
+      controller.select(const Language(id: 'de', name: 'Deutsch'));
+      await controller.guess();
+      await controller.unlockHint(HintKind.family);
+      await controller.unlockHint(HintKind.family); // Refused: already traded.
+      await _settle();
+
+      expect(logs(api).map((e) => [e['event'], e['hint'], e['attempt']]), [
+        ['start', null, 0],
+        ['guess', null, 1],
+        ['hint', 'family', 2],
+      ]);
+      controller.dispose();
+    });
+
     test(
       'a resumed daily game keeps its id; a finished one logs nothing',
       () async {

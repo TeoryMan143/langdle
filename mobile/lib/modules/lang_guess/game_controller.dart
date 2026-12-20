@@ -172,6 +172,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     if (!canUnlock(kind)) return;
 
     _unlocks = {..._unlocks, kind: _guesses.length - 1};
+    _log(GameLogEvent.hint, hint: kind, attempt: _spent);
     _notify();
     await _saveDaily();
   }
@@ -272,6 +273,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   void _log(
     GameLogEvent event, {
     String? guessLang,
+    HintKind? hint,
     int? attempt,
     bool? resumed,
   }) {
@@ -288,6 +290,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
           type: type,
           targetLang: target.id,
           guessLang: guessLang,
+          hint: hint,
           attempt: attempt,
           resumed: resumed,
         ),
