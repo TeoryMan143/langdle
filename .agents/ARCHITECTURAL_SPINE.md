@@ -19,7 +19,7 @@
 | UI | Tailwind v4, neobrutalism.dev components on Base UI primitives (`@base-ui/react`), `class-variance-authority`, `motion` (imported from `motion/react`), sonner toasts — see [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) |
 | i18n | next-intl with `localePrefix: 'never'` (`src/i18n/routing.ts`): pages live under `src/app/[locale]/…`, but public URLs carry no locale; it comes from the `USER_LOCALE` cookie. Proxy in `src/proxy.ts` |
 | Email | Resend (`resend`) with React Email templates (`react-email`); templates restyle the neobrutalism tokens inline, since mail clients ignore Tailwind |
-| Tooling | Biome (format + lint), Vitest, pnpm, deployed on Vercel (crons in `vercel.json`) |
+| Tooling | Biome (format + lint), Vitest, Playwright, pnpm, deployed on Vercel (crons in `vercel.json`) |
 
 ### Runtime shape
 

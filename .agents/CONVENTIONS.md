@@ -214,6 +214,21 @@ Expected `console.error` / `console.log` output is muted; run with `TEST_LOGS=1`
 to see it. A known bug is pinned with `test.fails` and a `KNOWN BUG` comment
 saying how to fix it, so the test turns red the day it is fixed.
 
+### The browser tests
+
+What only shows in a browser (hooks, clicks, `localStorage`, what the page
+logs) is tested with Playwright: `tests/<module>/<subject>.e2e.ts`, run by
+`pnpm test:e2e`, apart from `pnpm test`. `tests/support/e2e-setup.ts` starts a
+Redis container with a few languages (Italian is today's) and `next dev` on
+port 3100, with every variable of `src/core/env.ts` replaced: a variable added
+there is added to its `appEnv` too, or Next reads the real one from `.env`.
+There is no Postgres behind it, so these tests play signed out.
+
+- Find things the way a player does: by role, label or text.
+- Each test gets a new browser with empty storage. They share the Redis, so
+  look for your own entries (the `visitor-id` of the page), never for all.
+- Next allows one dev server per folder: stop `pnpm dev` first.
+
 The RediSearch index (`idx:langs`) is defined in `tests/support/redis.ts` and
 must be kept in line with the one in the real Redis.
 

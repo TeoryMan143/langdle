@@ -21,7 +21,7 @@ behind the API's back except the services the API itself uses.
 | `src/app/api/[...route]/route.ts` | Mounts every module controller under its prefix. The single API entry point. |
 | `src/i18n/` | next-intl routing, request config and navigation helpers. |
 | `messages/` | `en`, `es`, `pt` translations, shared by the web and the mobile app. |
-| `tests/` | Vitest tests, mirroring the module names. |
+| `tests/` | Vitest and Playwright (`*.e2e.ts`) tests, mirroring the module names. |
 | `mobile/` | The Flutter app (iOS + Android): same API, translations, flags and design. |
 | `scripts/` | Offline data tools run by hand, never by the app: `scripts/wals/` imports the WALS languages (see its README). |
 
@@ -33,6 +33,7 @@ pnpm build          # production build (also typechecks)
 pnpm test           # every test: unit + api (the api ones need Docker running)
 pnpm test:unit      # pure logic only, no Docker
 pnpm test:api       # REST API against throwaway Postgres + Redis containers
+pnpm test:e2e       # the game in a real browser (Docker running, `pnpm dev` stopped)
 npx biome check --write src tests   # format + lint fixes
 npx tsc --noEmit    # typecheck only
 pnpm wals:build     # regenerate scripts/wals/languages.json from WALS

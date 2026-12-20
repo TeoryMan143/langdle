@@ -15,7 +15,8 @@
       "**/next.config.ts",
       "**/biome.config.js",
       "./vitest.*.ts",
-      "./vitest.*.mts"
+      "./vitest.*.mts",
+      "./playwright.config.ts"
     ]
   },
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
@@ -71,6 +72,10 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["scripts/**"],
+      "linter": { "domains": { "playwright": "none" } }
+    },
     {
       "includes": ["src/core/**", "!src/core/components/main/**"],
       "linter": {

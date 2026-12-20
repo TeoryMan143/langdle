@@ -10,6 +10,7 @@
     "test": "vitest",
     "test:unit": "vitest --project unit",
     "test:api": "vitest --project api",
+    "test:e2e": "playwright test",
     "format": "biome check --write src tests scripts",
     "wals:build": "node scripts/wals/build-languages.ts",
     "wals:seed": "node --env-file=.env scripts/wals/seed-languages.ts",
@@ -53,6 +54,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.6",
+    "@playwright/test": "^1.66.1",
     "@react-email/ui": "6.11.8",
     "@tailwindcss/postcss": "^4.3.5",
     "@testcontainers/postgresql": "^12.2.1",
