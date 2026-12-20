@@ -48,6 +48,9 @@
         "signUp": {
           "type": "string"
         },
+        "signUpHint": {
+          "type": "string"
+        },
         "data": {
           "type": "string"
         },
@@ -67,6 +70,7 @@
         "publicData",
         "account",
         "signUp",
+        "signUpHint",
         "data",
         "home",
         "loading",

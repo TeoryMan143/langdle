@@ -8,6 +8,7 @@ import Send from '@/core/components/icons/send';
 import { Button } from '@/core/components/ui/button';
 import { Input } from '@/core/components/ui/input';
 import { cn } from '@/core/lib/utils';
+import SignUpHint from '@/modules/auth/components/signup-hint';
 import LangImage from '@/modules/lang-data/components/lang-image';
 import { useGame } from '../hooks/use-game';
 import AttemptsLeft from './attempts-left';
@@ -22,6 +23,7 @@ import WinDialog from './win-dialog';
 
 function Game() {
   const [loading, setLoading] = useState(false);
+  const [resultClosed, setResultClosed] = useState(false);
   const t = useTranslations('Game');
 
   const {
@@ -42,8 +44,17 @@ function Game() {
 
   return (
     <div className='relative flex flex-col items-center gap-4 w-full'>
-      {hasGuessed && <WinDialog lang={targetLang} daily={type === 'daily'} />}
-      {!hasGuessed && attemptsLeft <= 0 && <FailDialog lang={targetLang} />}
+      {hasGuessed && (
+        <WinDialog
+          lang={targetLang}
+          daily={type === 'daily'}
+          onClosed={() => setResultClosed(true)}
+        />
+      )}
+      {!hasGuessed && attemptsLeft <= 0 && (
+        <FailDialog lang={targetLang} onClosed={() => setResultClosed(true)} />
+      )}
+      {resultClosed && <SignUpHint />}
       {attemptsLeft <= 0 || hasGuessed ? (
         <div className='text-foreground/70 flex justify-center items-center gap-2'>
           <p>{type === 'daily' ? t('dailyLang') : t('randomLang')}:</p>

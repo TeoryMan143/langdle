@@ -37,18 +37,20 @@ function TooltipContent({
   sideOffset = 4,
   align = 'center',
   alignOffset = 0,
+  anchor,
   children,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Popup> &
   Pick<
     React.ComponentProps<typeof TooltipPrimitive.Positioner>,
-    'align' | 'alignOffset' | 'side' | 'sideOffset'
+    'align' | 'alignOffset' | 'anchor' | 'side' | 'sideOffset'
   >) {
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
+        anchor={anchor}
         side={side}
         sideOffset={sideOffset}
         className='isolate z-50'

@@ -62,7 +62,7 @@ function Header() {
         <Link href='/'>LANGDLE</Link>
       </h1>
       <div className='absolute top-1/2 -translate-y-1/2 right-3 md:right-7 md:space-x-3'>
-        <div className='flex md:hidden'>
+        <div className='flex md:hidden' data-account-button>
           <OptionsSidebar />
         </div>
         <TooltipProvider>
@@ -76,12 +76,14 @@ function Header() {
             <NavLink href='/data/public' label={t('publicData')}>
               <Language />
             </NavLink>
-            <NavLink
-              href={session ? '/account' : '/signup'}
-              label={session ? t('account') : t('signUp')}
-            >
-              <User />
-            </NavLink>
+            <div className='flex' data-account-button>
+              <NavLink
+                href={session ? '/account' : '/signup'}
+                label={session ? t('account') : t('signUp')}
+              >
+                <User />
+              </NavLink>
+            </div>
             <LangDataAllowed>
               <NavLink href='/data' label={t('data')}>
                 <Admin />

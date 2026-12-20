@@ -1,6 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 import { createClient } from 'redis';
 import type { StoredGameLog } from '@/modules/game-logs/types';
+import { guess } from '../support/e2e-game';
 
 /** The daily game, whose language is Italian (`tests/support/e2e-setup.ts`). */
 
@@ -12,12 +13,6 @@ const row = (page: Page, lang: string) =>
 
 const attemptsLeft = (page: Page, left: number) =>
   expect(page.getByText(`Attempts left: ${left}`)).toBeVisible();
-
-async function guess(page: Page, lang: string) {
-  await page.getByPlaceholder('Type your guess').fill(lang);
-  await page.getByRole('button', { name: lang }).click();
-  await page.getByRole('button', { name: 'Guess', exact: true }).click();
-}
 
 /** A wrong guess, done once its row is on the board. */
 async function miss(page: Page, lang: string) {
