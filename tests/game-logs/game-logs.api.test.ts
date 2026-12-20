@@ -147,6 +147,34 @@ describe('POST /logs/game', () => {
     expect(ttl).toBeLessThanOrEqual(GAME_LOG_TTL_S);
   });
 
+  test('logs which hint an attempt was traded for', async () => {
+    const res = await api('POST', '/logs/game', {
+      body: { ...startEvent, event: 'hint', hint: 'family', attempt: 2 },
+    });
+
+    expect(res.status).toBe(201);
+    expect((await storedLogs())[0]).toMatchObject({
+      event: 'hint',
+      hint: 'family',
+      attempt: 2,
+    });
+  });
+
+  test('rejects a hint event without a known hint', async () => {
+    const missing = await api('POST', '/logs/game', {
+      body: { ...startEvent, event: 'hint' },
+    });
+    const unknown = await api('POST', '/logs/game', {
+      body: { ...startEvent, event: 'hint', hint: 'flag' },
+    });
+
+    expect(missing.status).toBe(400);
+    expect(missing.body.errors.fieldErrors.hint).toBeDefined();
+    expect(unknown.status).toBe(400);
+    expect(unknown.body.errors.fieldErrors.hint).toBeDefined();
+    expect(await storedLogs()).toEqual([]);
+  });
+
   test('rejects an unknown event and a guess without its language', async () => {
     const unknown = await api('POST', '/logs/game', {
       body: { ...startEvent, event: 'quit' },

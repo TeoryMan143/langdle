@@ -37,6 +37,26 @@ class GuessHints {
   };
 }
 
+/// The hints a player trades one attempt each for (the web `HintKind`).
+enum HintKind { location, family }
+
+/// The hints traded for so far, each with the index of the first guess it
+/// shows on: the latest guess when it was traded, and every guess after it.
+typedef HintUnlocks = Map<HintKind, int>;
+
+/// The part of the [index]-th guess's [hints] the player traded for (the web
+/// `visibleHints`).
+GuessHints visibleHints(GuessHints? hints, HintUnlocks unlocks, int index) {
+  bool shows(HintKind kind) => index >= (unlocks[kind] ?? index + 1);
+  final location = shows(HintKind.location);
+
+  return GuessHints(
+    distanceKm: location ? hints?.distanceKm : null,
+    bearing: location ? hints?.bearing : null,
+    relation: shows(HintKind.family) ? hints?.relation : null,
+  );
+}
+
 /// How the features of a guess compare with the target language.
 class LanguageMatching {
   const LanguageMatching({

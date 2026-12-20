@@ -18,7 +18,8 @@ class GuessesList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final guesses = context.watch<GameController>().guesses;
+    final game = context.watch<GameController>();
+    final guesses = game.guesses;
 
     return Container(
       decoration: Neo.box(),
@@ -50,7 +51,15 @@ class GuessesList extends StatelessWidget {
           for (final (index, guess) in guesses.reversed.indexed) ...[
             if (index > 0)
               const Divider(height: 1, thickness: 1, color: NeoColors.softDet),
-            _GuessRow(key: ValueKey(guess.language.id), guess: guess),
+            _GuessRow(
+              key: ValueKey(guess.language.id),
+              guess: guess,
+              hints: visibleHints(
+                guess.matching.hints,
+                game.unlocks,
+                guesses.length - 1 - index,
+              ),
+            ),
           ],
         ],
       ),
@@ -59,9 +68,12 @@ class GuessesList extends StatelessWidget {
 }
 
 class _GuessRow extends StatelessWidget {
-  const _GuessRow({super.key, required this.guess});
+  const _GuessRow({super.key, required this.guess, required this.hints});
 
   final LanguageGuess guess;
+
+  /// The hints traded for, of all the ones the guess has.
+  final GuessHints hints;
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +102,7 @@ class _GuessRow extends StatelessWidget {
               ),
             ],
           ),
-          if (matching.hints case final hints? when !hints.isEmpty) ...[
+          if (!hints.isEmpty) ...[
             const SizedBox(height: 8),
             _Hints(hints: hints),
           ],

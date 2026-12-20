@@ -45,12 +45,12 @@ const page: GameLogPage = {
   total: 7,
 };
 
-const render = () =>
+const render = (initialPage = page) =>
   renderToStaticMarkup(
     <QueryClientProvider client={new QueryClient()}>
       <NextIntlClientProvider locale='en' timeZone='UTC' messages={messages}>
         <GameLogsViewer
-          initialPage={page}
+          initialPage={initialPage}
           initialDate='2026-11-25'
           pageSize={2}
         />
@@ -70,6 +70,19 @@ test('lists each event with its player, place and languages', () => {
   expect(html).toContain('Bogotá, CO · 203.0.113.7');
   expect(html).toContain('attempt 1');
   expect(html).toContain('2:03:09 PM');
+});
+
+test('a traded hint says which one it was', () => {
+  const html = render({
+    items: [{ ...base, id: '4-0', event: 'hint', hint: 'family', attempt: 3 }],
+    nextCursor: null,
+    total: 1,
+  });
+
+  // The filter button and the event's badge.
+  expect(html.match(/>Hint</g)).toHaveLength(2);
+  expect(html).toContain('Family hint');
+  expect(html).toContain('attempt 3');
 });
 
 test('the details hold every stored field and a map link', () => {

@@ -48,6 +48,9 @@
         "signUp": {
           "type": "string"
         },
+        "signUpHint": {
+          "type": "string"
+        },
         "data": {
           "type": "string"
         },
@@ -67,6 +70,7 @@
         "publicData",
         "account",
         "signUp",
+        "signUpHint",
         "data",
         "home",
         "loading",
@@ -2007,6 +2011,9 @@
             "guess": {
               "type": "string"
             },
+            "hint": {
+              "type": "string"
+            },
             "win": {
               "type": "string"
             },
@@ -2014,7 +2021,7 @@
               "type": "string"
             }
           },
-          "required": ["all", "start", "guess", "win", "lose"]
+          "required": ["all", "start", "guess", "hint", "win", "lose"]
         },
         "types": {
           "type": "object",
@@ -2876,6 +2883,18 @@
         },
         "hintOtherFamily": {
           "type": "string"
+        },
+        "unlockLocation": {
+          "type": "string"
+        },
+        "unlockFamily": {
+          "type": "string"
+        },
+        "hintClaimed": {
+          "type": "string"
+        },
+        "unlockCost": {
+          "type": "string"
         }
       },
       "required": [
@@ -2911,7 +2930,11 @@
         "hintDistance",
         "hintSameGenus",
         "hintSameFamily",
-        "hintOtherFamily"
+        "hintOtherFamily",
+        "unlockLocation",
+        "unlockFamily",
+        "hintClaimed",
+        "unlockCost"
       ]
     },
     "Exonyms": {

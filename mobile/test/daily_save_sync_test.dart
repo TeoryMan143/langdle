@@ -21,12 +21,14 @@ DailySave _save({
   bool won = true,
   bool recorded = false,
   String? date,
+  HintUnlocks unlocks = const {},
 }) => DailySave(
   date: date ?? utcDateString(),
   targetId: 'basque',
   guesses: [for (var i = 0; i < misses; i++) _miss('lang$i')],
   won: won,
   recorded: recorded,
+  unlocks: unlocks,
 );
 
 void main() {
@@ -42,11 +44,27 @@ void main() {
       });
     });
 
-    test('a lost game counts its misses', () {
-      final record = unrecordedGame(_save(misses: 5, won: false))!;
+    test('a game is lost after six attempts', () {
+      expect(unrecordedGame(_save(misses: 5, won: false)), isNull);
 
-      expect(record.guesses, 5);
+      final record = unrecordedGame(_save(misses: 6, won: false))!;
+
+      expect(record.guesses, 6);
       expect(record.guessed, isFalse);
+    });
+
+    test('traded hints count as attempts', () {
+      const unlocks = {HintKind.location: 0, HintKind.family: 2};
+
+      expect(
+        unrecordedGame(_save(misses: 3, won: false, unlocks: unlocks)),
+        isNull,
+      );
+      expect(
+        unrecordedGame(_save(misses: 4, won: false, unlocks: unlocks))!.guesses,
+        6,
+      );
+      expect(unrecordedGame(_save(misses: 2, unlocks: unlocks))!.guesses, 5);
     });
 
     test('nothing to import', () {
@@ -131,7 +149,7 @@ void main() {
 
     test('runs at start when the app opens with a session', () async {
       SharedPreferences.setMockInitialValues({});
-      await saves.write(_save(misses: 5, won: false));
+      await saves.write(_save(misses: 6, won: false));
       signedIn.value = true;
 
       DailySaveSync(signedIn: signedIn, saves: saves, guesses: guesses);

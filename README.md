@@ -28,7 +28,7 @@ edit permissions, and a change-request flow so players can suggest corrections.
 - **Auth:** JWT sessions, Google OAuth (via `arctic`), argon2 password hashing.
 - **Email:** Resend, with React Email templates.
 - **Mobile:** a Flutter app (iOS and Android) in `mobile/`.
-- **Tests:** Vitest, with unit tests and API tests run against throwaway Postgres
+- **Tests:** Playwright for the game in a browser; Vitest, with unit tests and API tests run against throwaway Postgres
   and Redis containers.
 
 ## Project layout
@@ -41,7 +41,7 @@ edit permissions, and a change-request flow so players can suggest corrections.
 | `src/app/api/[...route]/route.ts` | The single API entry point |
 | `src/i18n/` | next-intl routing and navigation helpers |
 | `messages/` | `en`, `es` and `pt` translations, shared by web and mobile |
-| `tests/` | Vitest tests, mirroring the module names |
+| `tests/` | Vitest and Playwright tests, mirroring the module names |
 | `mobile/` | The Flutter app |
 | `.agents/` | Architecture, conventions, design system and mobile notes (read these before contributing) |
 
@@ -52,7 +52,7 @@ edit permissions, and a change-request flow so players can suggest corrections.
 - [Node.js](https://nodejs.org) (a current LTS release)
 - [pnpm](https://pnpm.io) 12 (CI pins the exact version in `.github/workflows/tests.yaml`)
 - PostgreSQL and Redis, either installed locally or through Docker
-- [Docker](https://www.docker.com) (required for the API tests)
+- [Docker](https://www.docker.com) (required for the API and browser tests)
 - [Flutter](https://flutter.dev) (only if you work on the mobile app)
 
 ### Install
@@ -110,7 +110,12 @@ npx tsc --noEmit    # typecheck only
 pnpm test           # every test: unit and API (API tests need Docker running)
 pnpm test:unit      # pure logic only, no Docker needed
 pnpm test:api       # REST API against throwaway Postgres and Redis containers
+pnpm test:e2e       # the game in a real browser, against a throwaway Redis container
 ```
+
+The browser tests need Playwright's browser once
+(`pnpm exec playwright install --only-shell chromium`) and `pnpm dev` stopped:
+Next runs one dev server per folder.
 
 ### Mobile app
 

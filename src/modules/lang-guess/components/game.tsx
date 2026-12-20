@@ -8,11 +8,13 @@ import Send from '@/core/components/icons/send';
 import { Button } from '@/core/components/ui/button';
 import { Input } from '@/core/components/ui/input';
 import { cn } from '@/core/lib/utils';
+import SignUpHint from '@/modules/auth/components/signup-hint';
 import LangImage from '@/modules/lang-data/components/lang-image';
 import { useGame } from '../hooks/use-game';
 import AttemptsLeft from './attempts-left';
 import FailDialog from './fail-dialog';
 import GuessesTable from './guesses-table';
+import HintUnlocks from './hint-unlocks';
 import QueryRes from './query-res';
 import RandomLink from './random-link';
 import StatsBar from './stats-bar';
@@ -21,12 +23,16 @@ import WinDialog from './win-dialog';
 
 function Game() {
   const [loading, setLoading] = useState(false);
+  const [resultClosed, setResultClosed] = useState(false);
   const t = useTranslations('Game');
 
   const {
     MAX_ATTEMPTS,
-    targetLang,
+    attemptsLeft,
     guesses,
+    unlocks,
+    unlockHint,
+    targetLang,
     queryError,
     setQuery,
     setSelectedLang,
@@ -38,9 +44,18 @@ function Game() {
 
   return (
     <div className='relative flex flex-col items-center gap-4 w-full'>
-      {hasGuessed && <WinDialog lang={targetLang} daily={type === 'daily'} />}
-      {!hasGuessed && guesses.length >= 5 && <FailDialog lang={targetLang} />}
-      {MAX_ATTEMPTS - guesses.length === 0 || hasGuessed ? (
+      {hasGuessed && (
+        <WinDialog
+          lang={targetLang}
+          daily={type === 'daily'}
+          onClosed={() => setResultClosed(true)}
+        />
+      )}
+      {!hasGuessed && attemptsLeft <= 0 && (
+        <FailDialog lang={targetLang} onClosed={() => setResultClosed(true)} />
+      )}
+      {resultClosed && <SignUpHint />}
+      {attemptsLeft <= 0 || hasGuessed ? (
         <div className='text-foreground/70 flex justify-center items-center gap-2'>
           <p>{type === 'daily' ? t('dailyLang') : t('randomLang')}:</p>
           <LangImage code={targetLang.id} />
@@ -49,7 +64,14 @@ function Game() {
           </p>
         </div>
       ) : (
-        <AttemptsLeft left={MAX_ATTEMPTS - guesses.length} max={MAX_ATTEMPTS} />
+        <>
+          <AttemptsLeft left={attemptsLeft} max={MAX_ATTEMPTS} />
+          <HintUnlocks
+            unlocks={unlocks}
+            canUnlock={guesses.length > 0 && attemptsLeft > 1}
+            onUnlock={unlockHint}
+          />
+        </>
       )}
       <div className='relative flex flex-col items-center gap-4 w-full'>
         {type === 'daily' && (

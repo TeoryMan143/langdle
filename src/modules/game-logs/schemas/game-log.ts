@@ -45,9 +45,12 @@ export const gameLogReqSchema = z
     targetLang: text(64),
     /** The language tried; required for a `guess`. */
     guessLang: text(64).optional(),
+    /** The hint an attempt was traded for; required for a `hint`. */
+    hint: z.enum(['location', 'family']).optional(),
     /**
-     * The guesses made so far, this one included: the attempt number of a
-     * guess, the total of a win or a loss, and of a resumed `start`.
+     * The attempts used so far (guesses and traded hints), this one included:
+     * the attempt number of a guess or a hint, the total of a win or a loss,
+     * and of a resumed `start`.
      */
     attempt: z.number().int().min(0).max(100).optional(),
     /** A `start` that continues a daily game saved on the device. */
@@ -59,6 +62,10 @@ export const gameLogReqSchema = z
   .refine(log => log.event !== 'guess' || log.guessLang, {
     path: ['guessLang'],
     message: 'A guess needs the language tried',
+  })
+  .refine(log => log.event !== 'hint' || log.hint, {
+    path: ['hint'],
+    message: 'A hint needs which one was traded for',
   });
 
 /** The query of `GET /api/logs/game`. */

@@ -9,11 +9,17 @@ import {
 import { Language } from '@/core/types';
 import LangImage from '@/modules/lang-data/components/lang-image';
 
-function FailDialog({ lang }: { lang: Language }) {
+function FailDialog({
+  lang,
+  onClosed,
+}: {
+  lang: Language;
+  onClosed: () => void;
+}) {
   const t = useTranslations('Game');
 
   return (
-    <Dialog defaultOpen>
+    <Dialog defaultOpen onOpenChangeComplete={open => !open && onClosed()}>
       <DialogContent>
         <DialogTitle className='text-center'>{t('nextOne')}</DialogTitle>
         <div className='h-full flex flex-col justify-center items-center gap-2'>

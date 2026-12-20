@@ -33,6 +33,33 @@ jobs:
       - name: Run tests
         run: pnpm test
 
+  e2e-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.18.0
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Install the browser
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+
+      # Starts its own Redis container and dev server: no secret is needed.
+      - name: Run browser tests
+        run: pnpm test:e2e
+
   mobile-tests:
     runs-on: ubuntu-latest
 

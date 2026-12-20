@@ -119,10 +119,13 @@ A widget used by more than one module moves to `core/ui/`, a model to
    anything secret go in the platform keychain (`flutter_secure_storage`),
    never in `shared_preferences`.
 10. **Game rules match the web.** Same attempt limit (`GameController.maxAttempts`
-    and `MAX_ATTEMPTS` in `use-game.tsx`), the daily language rolls at 00:00
-    UTC, the matching order is correct, partial, then incorrect, and a wrong
-    guess shows the `hints` the API answers (distance, direction, relation)
-    under its name. Change both clients together.
+    and `MAX_ATTEMPTS` in `use-day-save.ts`), the daily language rolls at 00:00
+    UTC, the matching order is correct, partial, then incorrect. The `hints`
+    the API answers are hidden until traded for: the location hint (distance,
+    direction) and the family hint (relation) cost one attempt each, need a
+    guess, never take the last attempt, and show from the latest guess on
+    (`visibleHints` in both clients). Traded hints count as attempts, in the
+    history too. Change both clients together.
 
 ## Auth
 
@@ -164,6 +167,9 @@ tab.
   `localStorage` key). `dayStreak` is a port of the web's, with the same cases
   in `test/streak_test.dart` as in `tests/core/streak.test.ts`. They show under
   the daily timer, in the daily result dialog and on the account.
+- **The sign up hint** (`SignUpHint`, the web's): a tooltip over the account
+  tab, opened by `showSignUpHint` when a signed out player closes the result
+  dialog. Once per device (`signup-hint-seen` in `shared_preferences`).
 - **Permission links** (`/addpermission?token=`, also with a locale prefix)
   open `AddPermissionScreen` in the account tab, which claims the token. The
   guard is `routeRedirect` in `router.dart`: signed out, the link goes to
@@ -241,7 +247,7 @@ their placeholders, or the OS will not verify the links.
 `GameController` reports its events through `GameLogRepository`
 (`POST /logs/game`, the web's `game-logs` module): `start` when a game loads
 that is not over (a resumed daily one with `resumed` and its attempts), every
-`guess` and the `win` or `lose`. The `gameId` lives in the daily save, so a
+`guess`, every `hint` traded for and the `win` or `lose`. The `gameId` lives in the daily save, so a
 resumed game keeps it. The repository adds the device details (platform,
 locale, time zone, screen) and a `visitor-id` kept in `shared_preferences`;
 the API reads the IP and the user agent from the request. It never throws: a

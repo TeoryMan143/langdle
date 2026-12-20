@@ -19,7 +19,7 @@
 | UI | Tailwind v4, neobrutalism.dev components on Base UI primitives (`@base-ui/react`), `class-variance-authority`, `motion` (imported from `motion/react`), sonner toasts — see [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) |
 | i18n | next-intl with `localePrefix: 'never'` (`src/i18n/routing.ts`): pages live under `src/app/[locale]/…`, but public URLs carry no locale; it comes from the `USER_LOCALE` cookie. Proxy in `src/proxy.ts` |
 | Email | Resend (`resend`) with React Email templates (`react-email`); templates restyle the neobrutalism tokens inline, since mail clients ignore Tailwind |
-| Tooling | Biome (format + lint), Vitest, pnpm, deployed on Vercel (crons in `vercel.json`) |
+| Tooling | Biome (format + lint), Vitest, Playwright, pnpm, deployed on Vercel (crons in `vercel.json`) |
 
 ### Runtime shape
 
@@ -172,10 +172,11 @@ added at the module root without a reason recorded here.
 ### Game logs
 
 `game-logs` records what players do — `start` (a game opened that is not over
-yet), every `guess`, `win` and `lose` — signed in or not:
+yet), every `guess`, every `hint` an attempt was traded for, `win` and `lose` —
+signed in or not:
 
 - **The client reports, the API enriches.** Each client sends the event
-  (`POST /api/logs/game`: game id, type, target, guess, attempt, a visitor id it
+  (`POST /api/logs/game`: game id, type, target, guess, hint, attempt, a visitor id it
   keeps, its device details); the API adds the player when the request is
   signed (`optionalAuthMiddleware`) and what the request headers say
   (`readClientInfo`: IP, user agent, languages, referer and Vercel's IP
@@ -271,7 +272,7 @@ core/
 | `lang-atlas` | the public atlas page: counters, language cards, the feature tooltip; opens `lang-requests`' change request dialog (no endpoints: it reads `lang-data`) | — |
 | `lang-guess` | the game: daily language, guess matching, game history | `/api/guess` |
 | `meta` | read-only catalogues the clients build forms from (features, countries) | `/api/meta` |
-| `game-logs` | the record of every game event (start, guess, win, lose) with the player and their request, in Redis streams (see §2 *Game logs*) | `/api/logs` |
+| `game-logs` | the record of every game event (start, guess, hint, win, lose) with the player and their request, in Redis streams (see §2 *Game logs*) | `/api/logs` |
 | `app-install` | the Android install prompt and menu entry (no endpoints: it only links the APK in `NEXT_PUBLIC_ANDROID_APP_URL`) | — |
 
 ## 4. Endpoint inventory
@@ -374,7 +375,7 @@ goes on anonymously otherwise.
 
 | Method | Path | Guard | Purpose |
 | --- | --- | --- | --- |
-| POST | `/game` | B? | logs a game event: `{ event: start\|guess\|win\|lose, gameId, type, targetLang, guessLang? (required for guess), attempt?, resumed?, visitorId?, client? }`, answers `201 { id }` |
+| POST | `/game` | B? | logs a game event: `{ event: start\|guess\|hint\|win\|lose, gameId, type, targetLang, guessLang? (required for guess), hint?: location\|family (required for hint), attempt?, resumed?, visitorId?, client? }`, answers `201 { id }` |
 | GET | `/game?date=&limit=&cursor=` | B + A | one UTC day of events (today by default), newest first: `{ items, nextCursor, total }` (`total` counts the whole day); `limit` 1–200 (default 50) |
 
 ### `/api/user`

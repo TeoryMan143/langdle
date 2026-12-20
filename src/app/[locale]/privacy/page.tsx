@@ -6,7 +6,7 @@ import { buttonVariants } from '@/core/components/ui/button';
 const PRIVACY_EMAIL = 'jonathancortestm143@gmail.com';
 
 /** Bump it with any change to what the policy says. */
-const UPDATED = new Date('2026-11-25T00:00:00Z');
+const UPDATED = new Date('2026-12-19T00:00:00Z');
 
 /**
  * The order of each section's messages: a string is a paragraph, an array a

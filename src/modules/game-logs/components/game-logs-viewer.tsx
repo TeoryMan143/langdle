@@ -32,6 +32,7 @@ type EventFilter = GameLogEvent | 'all';
 const EVENT_STYLES: Record<GameLogEvent, string> = {
   start: 'bg-main text-main-foreground',
   guess: 'bg-secondary-background',
+  hint: 'bg-amber-200',
   win: 'bg-emerald-300',
   lose: 'bg-danger text-white',
 };
@@ -215,6 +216,7 @@ function LogRow({
   onFilterGame: () => void;
 }) {
   const t = useTranslations('GameLogsPage');
+  const tGame = useTranslations('Game');
   const { request, user, client } = log;
   const place = [request.city, request.region, request.country]
     .filter(Boolean)
@@ -245,6 +247,8 @@ function LogRow({
           </span>
           <span className='text-xs text-foreground/70'>
             {t(`types.${log.type}`)}
+            {log.hint &&
+              ` · ${tGame(log.hint === 'location' ? 'unlockLocation' : 'unlockFamily')}`}
             {log.attempt !== undefined &&
               ` · ${t('attempt', { attempt: log.attempt })}`}
             {log.resumed && ` · ${t('resumed')}`}

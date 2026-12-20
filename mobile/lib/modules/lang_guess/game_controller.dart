@@ -35,7 +35,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     start();
   }
 
-  static const maxAttempts = 5;
+  static const maxAttempts = 6;
 
   final GameType type;
   final LangRepository _langs;
@@ -57,6 +57,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   Language? _target;
   LanguageSearch<LanguageName> _search = LanguageSearch(const []);
   List<LanguageGuess> _guesses = const [];
+  HintUnlocks _unlocks = const {};
   LanguageName? _selected;
   String? _hint;
   bool _submitting = false;
@@ -75,7 +76,19 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   LanguageName? get selected => _selected;
   bool get submitting => _submitting;
   bool get finished => _status == GameStatus.won || _status == GameStatus.lost;
-  int get attemptsLeft => maxAttempts - _guesses.length;
+  HintUnlocks get unlocks => _unlocks;
+
+  /// Attempts used: the wrong guesses plus the hints traded for one each.
+  int get _spent => _guesses.length + _unlocks.length;
+  int get attemptsLeft => maxAttempts - _spent;
+
+  /// A hint needs a guess to show on, and never takes the last attempt: the
+  /// game would be lost without a guess to end it.
+  bool canUnlock(HintKind kind) =>
+      _status == GameStatus.playing &&
+      _guesses.isNotEmpty &&
+      !_unlocks.containsKey(kind) &&
+      attemptsLeft > 1;
 
   /// Translation key of the transient hint above the input
   /// (`Game.selectToGuess`, `Game.langTried`), `null` when hidden.
@@ -87,6 +100,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     _status = GameStatus.loading;
     _error = null;
     _guesses = const [];
+    _unlocks = const {};
     _selected = null;
     _recorded = false;
     _notify();
@@ -113,11 +127,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
 
       // Coming back to a finished daily game is not playing it.
       if (!finished) {
-        _log(
-          GameLogEvent.start,
-          attempt: _guesses.length,
-          resumed: _guesses.isNotEmpty,
-        );
+        _log(GameLogEvent.start, attempt: _spent, resumed: _spent > 0);
       }
     } catch (e) {
       _error = e;
@@ -137,11 +147,12 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     }
 
     _guesses = save.guesses;
+    _unlocks = save.unlocks;
     _gameId = save.gameId ?? _gameId;
     _recorded = save.recorded;
     _status = save.won
         ? GameStatus.won
-        : _guesses.length >= maxAttempts
+        : attemptsLeft <= 0
         ? GameStatus.lost
         : GameStatus.playing;
   }
@@ -154,6 +165,16 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     if (_selected?.id == language?.id) return;
     _selected = language;
     _notify();
+  }
+
+  /// Trades one attempt for [kind], shown from the latest guess on.
+  Future<void> unlockHint(HintKind kind) async {
+    if (!canUnlock(kind)) return;
+
+    _unlocks = {..._unlocks, kind: _guesses.length - 1};
+    _log(GameLogEvent.hint, hint: kind, attempt: _spent);
+    _notify();
+    await _saveDaily();
   }
 
   Future<GuessOutcome> guess() async {
@@ -177,8 +198,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
     _submitting = true;
     _notify();
 
-    // The misses so far, plus this guess.
-    final attempt = _guesses.length + 1;
+    // The attempts used so far, plus this guess.
+    final attempt = _spent + 1;
 
     try {
       final result = selected.id == target.id
@@ -196,7 +217,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
             ..._guesses,
             LanguageGuess(language: selected, matching: matching),
           ];
-          if (_guesses.length >= maxAttempts) {
+          if (attemptsLeft <= 0) {
             _status = GameStatus.lost;
             _log(GameLogEvent.lose, attempt: attempt);
           }
@@ -243,6 +264,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
         won: _status == GameStatus.won,
         gameId: _gameId,
         recorded: _recorded,
+        unlocks: _unlocks,
       ),
     );
   }
@@ -251,6 +273,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
   void _log(
     GameLogEvent event, {
     String? guessLang,
+    HintKind? hint,
     int? attempt,
     bool? resumed,
   }) {
@@ -267,6 +290,7 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
           type: type,
           targetLang: target.id,
           guessLang: guessLang,
+          hint: hint,
           attempt: attempt,
           resumed: resumed,
         ),
@@ -286,8 +310,8 @@ class GameController extends ChangeNotifier with WidgetsBindingObserver {
         GameRecord(
           type: type,
           targetLang: target.id,
-          // The misses, plus the right guess when there was one.
-          guesses: _guesses.length + (won ? 1 : 0),
+          // The attempts used, plus the right guess when there was one.
+          guesses: _spent + (won ? 1 : 0),
           guessed: won,
         ),
       );

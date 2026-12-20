@@ -24,6 +24,15 @@ export type GuessHints = {
   relation?: GuessRelation;
 };
 
+/** The hints a player trades one attempt each for. */
+export type HintKind = 'location' | 'family';
+
+/**
+ * The hints traded for so far, each with the index of the first guess it
+ * shows on: the latest guess when it was traded, and every guess after it.
+ */
+export type HintUnlocks = Partial<Record<HintKind, number>>;
+
 /** How the features of a guess compare with the ones of the target language. */
 export type LanguageMatching = {
   correct: LangFeatures[];
@@ -59,13 +68,15 @@ export type GuessResult = { guessed: Language } | LanguageMatching;
  * today can belong to yesterday's language. `gameId` keeps a resumed game's
  * logs together (saves from before it have none and get a new one).
  * `recorded` is set once the finished game is in a user's history, so a game
- * played signed out is imported on sign-in exactly once.
+ * played signed out is imported on sign-in exactly once. `unlocks` are the
+ * hints traded for an attempt (none in saves from before them).
  */
 export type SavedGuesses = {
   date: string;
   targetId: string | null;
   gameId?: string;
   guesses: LanguageGuess[];
+  unlocks?: HintUnlocks;
   dailyLang: Language | null;
   recorded?: boolean;
 };

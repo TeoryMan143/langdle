@@ -15,6 +15,7 @@
     "publicData": "Public atlas",
     "account": "Account",
     "signUp": "Sign up",
+    "signUpHint": "Create an account to save your progress",
     "data": "Data",
     "home": "Home",
     "loading": "Loading",
@@ -45,7 +46,7 @@
       "dailyLabel": "Daily mode",
       "dailyValue": "One shared target",
       "guessesLabel": "Guess limit",
-      "guessesValue": "Five attempts",
+      "guessesValue": "Six attempts",
       "modesLabel": "Game versions",
       "modesValue": "Daily and random"
     },
@@ -53,7 +54,7 @@
       "eyebrow": "A round in practice",
       "title": "What a guess looks like",
       "copy": "Each guess is broken down feature by feature. The board shows whether you matched the target exactly, got a partial match, or missed it.",
-      "attempt": "Guess 1 of 5",
+      "attempt": "Guess 1 of 6",
       "note": "The same feedback pattern appears in both the daily game and the random game."
     },
     "status": {
@@ -89,8 +90,8 @@
     },
     "hints": {
       "eyebrow": "Beyond the features",
-      "title": "Hints on every wrong guess",
-      "copy": "Under each wrong guess, the board also tells you where the target is spoken and how closely it is related to your guess.",
+      "title": "Hints for one attempt",
+      "copy": "After a wrong guess you can trade one attempt for the location hint and one for the family hint. Each shows under your last guess and every guess after it, telling you where the target is spoken and how closely it is related to your guess.",
       "distance": {
         "label": "Distance and direction",
         "copy": "How many kilometres separate your guess from the target, and an arrow pointing towards it. A language can be spoken in several places, so the distance is measured between the two closest points of both languages: Portuguese and Spanish are close through Portugal and Spain, even though both are also spoken across the Americas."
@@ -143,8 +144,8 @@
       },
       "logs": {
         "title": "When you play, signed in or not",
-        "p1": "Every time you start a game, make a guess, win or lose, we record a game log with:",
-        "i1": "what happened: the mode, the target language, the language you tried and the attempt number;",
+        "p1": "Every time you start a game, make a guess, trade an attempt for a hint, win or lose, we record a game log with:",
+        "i1": "what happened: the mode, the target language, the language you tried, the hint you asked for and the attempt number;",
         "i2": "a random id stored on your device, to tell apart the games of different players without an account;",
         "i3": "your IP address, your browser or app (user agent), its languages and the page you came from;",
         "i4": "your approximate location as our host derives it from your IP: country, region, city, coordinates and time zone;",
@@ -525,7 +526,7 @@
   },
   "GameLogsPage": {
     "title": "Game logs",
-    "intro": "Every game started, guess, win and loss, with the player and the request that sent it. Days are in UTC and kept for 90 days.",
+    "intro": "Every game started, guess, traded hint, win and loss, with the player and the request that sent it. Days are in UTC and kept for 90 days.",
     "day": "Day (UTC)",
     "search": "Search",
     "searchPlaceholder": "IP, player, email, game, visitor or language",
@@ -534,6 +535,7 @@
       "all": "All",
       "start": "Start",
       "guess": "Guess",
+      "hint": "Hint",
       "win": "Win",
       "lose": "Loss"
     },
@@ -764,7 +766,11 @@
     "hintDistance": "{km} km",
     "hintSameGenus": "Same branch",
     "hintSameFamily": "Same family",
-    "hintOtherFamily": "Other family"
+    "hintOtherFamily": "Other family",
+    "unlockLocation": "Location hint",
+    "unlockFamily": "Family hint",
+    "hintClaimed": "claimed",
+    "unlockCost": "Each hint costs one attempt and shows from your last guess on."
   },
   "Exonyms": {
     "aa": "Afar",
