@@ -143,8 +143,8 @@
       },
       "logs": {
         "title": "Cuando juegas, con o sin sesión",
-        "p1": "Cada vez que empiezas una partida, haces un intento, ganas o pierdes, guardamos un registro de juego con:",
-        "i1": "qué pasó: el modo, el idioma objetivo, el idioma que probaste y el número de intento;",
+        "p1": "Cada vez que empiezas una partida, haces un intento, cambias un intento por una pista, ganas o pierdes, guardamos un registro de juego con:",
+        "i1": "qué pasó: el modo, el idioma objetivo, el idioma que probaste, la pista que pediste y el número de intento;",
         "i2": "un id aleatorio guardado en tu dispositivo, para distinguir las partidas de jugadores sin cuenta;",
         "i3": "tu dirección IP, tu navegador o app (user agent), sus idiomas y la página de la que vienes;",
         "i4": "tu ubicación aproximada según la deduce nuestro proveedor de alojamiento a partir de tu IP: país, región, ciudad, coordenadas y zona horaria;",
@@ -525,7 +525,7 @@
   },
   "GameLogsPage": {
     "title": "Registros de juego",
-    "intro": "Cada partida iniciada, intento, victoria y derrota, con el jugador y la petición que la envió. Los días están en UTC y se guardan 90 días.",
+    "intro": "Cada partida iniciada, intento, pista canjeada, victoria y derrota, con el jugador y la petición que la envió. Los días están en UTC y se guardan 90 días.",
     "day": "Día (UTC)",
     "search": "Buscar",
     "searchPlaceholder": "IP, jugador, correo, partida, visitante o idioma",
@@ -534,6 +534,7 @@
       "all": "Todos",
       "start": "Inicio",
       "guess": "Intento",
+      "hint": "Pista",
       "win": "Victoria",
       "lose": "Derrota"
     },

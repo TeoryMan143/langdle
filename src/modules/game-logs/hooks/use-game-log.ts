@@ -41,7 +41,7 @@ function clientContext(locale: string): GameLogClient {
 
 type GameLogDetails = Pick<
   GameLogReq,
-  'gameId' | 'guessLang' | 'attempt' | 'resumed'
+  'gameId' | 'guessLang' | 'hint' | 'attempt' | 'resumed'
 >;
 
 /**

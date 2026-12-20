@@ -143,8 +143,8 @@
       },
       "logs": {
         "title": "Quando você joga, com ou sem login",
-        "p1": "Sempre que você começa uma partida, dá um palpite, ganha ou perde, guardamos um registro de jogo com:",
-        "i1": "o que aconteceu: o modo, o idioma alvo, o idioma que você tentou e o número do palpite;",
+        "p1": "Sempre que você começa uma partida, dá um palpite, troca uma tentativa por uma dica, ganha ou perde, guardamos um registro de jogo com:",
+        "i1": "o que aconteceu: o modo, o idioma alvo, o idioma que você tentou, a dica que você pediu e o número do palpite;",
         "i2": "um id aleatório guardado no seu dispositivo, para distinguir as partidas de jogadores sem conta;",
         "i3": "seu endereço IP, seu navegador ou app (user agent), seus idiomas e a página de onde você veio;",
         "i4": "sua localização aproximada, como nosso provedor de hospedagem a deduz do seu IP: país, região, cidade, coordenadas e fuso horário;",
@@ -525,7 +525,7 @@
   },
   "GameLogsPage": {
     "title": "Registros de jogo",
-    "intro": "Cada partida iniciada, palpite, vitória e derrota, com o jogador e a requisição que a enviou. Os dias estão em UTC e são guardados por 90 dias.",
+    "intro": "Cada partida iniciada, palpite, dica trocada, vitória e derrota, com o jogador e a requisição que a enviou. Os dias estão em UTC e são guardados por 90 dias.",
     "day": "Dia (UTC)",
     "search": "Buscar",
     "searchPlaceholder": "IP, jogador, e-mail, partida, visitante ou idioma",
@@ -534,6 +534,7 @@
       "all": "Todos",
       "start": "Início",
       "guess": "Palpite",
+      "hint": "Dica",
       "win": "Vitória",
       "lose": "Derrota"
     },

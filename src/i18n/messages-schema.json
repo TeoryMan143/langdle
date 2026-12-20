@@ -2007,6 +2007,9 @@
             "guess": {
               "type": "string"
             },
+            "hint": {
+              "type": "string"
+            },
             "win": {
               "type": "string"
             },
@@ -2014,7 +2017,7 @@
               "type": "string"
             }
           },
-          "required": ["all", "start", "guess", "win", "lose"]
+          "required": ["all", "start", "guess", "hint", "win", "lose"]
         },
         "types": {
           "type": "object",

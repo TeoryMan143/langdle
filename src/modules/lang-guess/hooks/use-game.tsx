@@ -204,6 +204,11 @@ export const GameProvider = ({
     }
 
     setUnlocks(prev => ({ ...prev, [kind]: guesses.length - 1 }));
+    logEvent('hint', {
+      gameId: gameId.current,
+      hint: kind,
+      attempt: spent + 1,
+    });
   };
 
   const handleGuess = async () => {

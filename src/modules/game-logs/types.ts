@@ -9,9 +9,10 @@ import type {
 
 /**
  * What a player did: opened a game that is not over yet (`start`), tried a
- * language (`guess`, the right one included) and how the game ended.
+ * language (`guess`, the right one included), traded an attempt for a hint
+ * (`hint`) and how the game ended.
  */
-export const gameLogEvents = ['start', 'guess', 'win', 'lose'] as const;
+export const gameLogEvents = ['start', 'guess', 'hint', 'win', 'lose'] as const;
 
 export type GameLogEvent = (typeof gameLogEvents)[number];
 

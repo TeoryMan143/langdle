@@ -143,8 +143,8 @@
       },
       "logs": {
         "title": "When you play, signed in or not",
-        "p1": "Every time you start a game, make a guess, win or lose, we record a game log with:",
-        "i1": "what happened: the mode, the target language, the language you tried and the attempt number;",
+        "p1": "Every time you start a game, make a guess, trade an attempt for a hint, win or lose, we record a game log with:",
+        "i1": "what happened: the mode, the target language, the language you tried, the hint you asked for and the attempt number;",
         "i2": "a random id stored on your device, to tell apart the games of different players without an account;",
         "i3": "your IP address, your browser or app (user agent), its languages and the page you came from;",
         "i4": "your approximate location as our host derives it from your IP: country, region, city, coordinates and time zone;",
@@ -525,7 +525,7 @@
   },
   "GameLogsPage": {
     "title": "Game logs",
-    "intro": "Every game started, guess, win and loss, with the player and the request that sent it. Days are in UTC and kept for 90 days.",
+    "intro": "Every game started, guess, traded hint, win and loss, with the player and the request that sent it. Days are in UTC and kept for 90 days.",
     "day": "Day (UTC)",
     "search": "Search",
     "searchPlaceholder": "IP, player, email, game, visitor or language",
@@ -534,6 +534,7 @@
       "all": "All",
       "start": "Start",
       "guess": "Guess",
+      "hint": "Hint",
       "win": "Win",
       "lose": "Loss"
     },
