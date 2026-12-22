@@ -264,6 +264,7 @@ const languageRequestColumns = {
   exonym: languageRequestTable.exonym,
   features: languageRequestTable.features,
   partial: languageRequestTable.partial,
+  searchParams: languageRequestTable.searchParams,
   description: languageRequestTable.description,
   flagKey: languageRequestTable.flagKey,
   state: languageRequestTable.state,
@@ -354,6 +355,7 @@ export async function createLanguageRequest(
           exonym: data.exonym ?? null,
           features: [...data.features].sort(),
           partial: [...data.partial].sort(),
+          searchParams: data.searchParams,
           description: data.description,
           flagKey: key,
           locale: data.locale ?? 'en',
@@ -536,9 +538,12 @@ async function publishLanguage(
     active: false,
     searchParams: [
       ...new Set(
-        [request.name, request.exonym, request.code].filter(
-          (value): value is string => Boolean(value),
-        ),
+        [
+          request.name,
+          request.exonym,
+          request.code,
+          ...request.searchParams,
+        ].filter((value): value is string => Boolean(value)),
       ),
     ],
   });

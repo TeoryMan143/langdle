@@ -15,6 +15,10 @@ import LangPlaceFields, {
   fromPlaceDraft,
   toPlaceDraft,
 } from './lang-place-fields';
+import SearchTermsField, {
+  fromSearchTermsText,
+  toSearchTermsText,
+} from './search-terms-field';
 
 type Props = {
   currentData: LanguageData;
@@ -30,6 +34,9 @@ function LangFeaturesForm({ currentData, code }: Props) {
   const [place, setPlace] = useState<PlaceDraft>(() =>
     toPlaceDraft(currentData),
   );
+  const [terms, setTerms] = useState(() =>
+    toSearchTermsText(currentData.searchParams),
+  );
 
   const handleSubmitData = async () => {
     const managed = fromPlaceDraft(place);
@@ -44,6 +51,7 @@ function LangFeaturesForm({ currentData, code }: Props) {
       ...currentData,
       ...fromFeatureStates(states),
       ...managed,
+      searchParams: fromSearchTermsText(terms),
     });
 
     if (!success) {
@@ -55,6 +63,9 @@ function LangFeaturesForm({ currentData, code }: Props) {
 
   return (
     <div className='relative space-y-9'>
+      <section className='mx-auto w-full max-w-3xl rounded-base border-2 border-border bg-background shadow-shadow p-4'>
+        <SearchTermsField value={terms} onChange={setTerms} />
+      </section>
       <LangPlaceFields value={place} onChange={setPlace} />
       <FeatureStatusPicker
         value={states}

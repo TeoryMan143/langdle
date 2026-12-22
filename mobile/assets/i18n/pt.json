@@ -591,7 +591,9 @@
     "removeLocation": "Remover localização",
     "viewOnMap": "Ver no mapa",
     "invalidLocation": "Cada localização precisa de uma latitude entre -90 e 90 e uma longitude entre -180 e 180",
-    "status": "Estado"
+    "status": "Estado",
+    "searchParams": "Termos de pesquisa",
+    "searchParamsHint": "Outros nomes que os jogadores podem digitar para encontrá-lo, separados por vírgulas."
   },
   "AccountPage": {
     "title": "Conta",
@@ -714,7 +716,8 @@
       "flagRequired": "A bandeira é obrigatória",
       "flagType": "Use uma imagem PNG, JPEG ou WebP",
       "flagSize": "A imagem tem mais de 2 MB"
-    }
+    },
+    "searchParams": "Termos de pesquisa"
   },
   "Emails": {
     "changeRequest": {

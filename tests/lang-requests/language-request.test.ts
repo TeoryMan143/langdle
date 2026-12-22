@@ -22,7 +22,27 @@ const request = {
 
 describe('languageRequestSchema', () => {
   test('accepts a complete request', () => {
-    expect(languageRequestSchema.parse(request)).toEqual(request);
+    expect(languageRequestSchema.parse(request)).toEqual({
+      ...request,
+      searchParams: [],
+    });
+  });
+
+  test('takes trimmed search terms', () => {
+    expect(
+      languageRequestSchema.parse({ ...request, searchParams: [' Vasco '] })
+        .searchParams,
+    ).toEqual(['Vasco']);
+  });
+
+  test.each([
+    ['an empty term', ['']],
+    ['a term over 60', ['a'.repeat(61)]],
+    ['over 20 terms', Array.from({ length: 21 }, (_, i) => `t${i}`)],
+  ])('rejects %s', (_, searchParams) => {
+    expect(
+      languageRequestSchema.safeParse({ ...request, searchParams }).success,
+    ).toBe(false);
   });
 
   test('trims and lowercases the code, drops an empty exonym', () => {

@@ -15,6 +15,9 @@ import FeatureStatusPicker, {
   fromFeatureStates,
   toFeatureStates,
 } from '@/modules/lang-data/components/feature-status-picker';
+import SearchTermsField, {
+  fromSearchTermsText,
+} from '@/modules/lang-data/components/search-terms-field';
 import type { FeatureStates } from '@/modules/lang-data/types';
 import { uploadLanguageRequest } from '../actions';
 import { createLanguageRequestSchema } from '../schemas/language-request';
@@ -51,6 +54,7 @@ function LanguageRequestForm() {
     toFeatureStates({ features: [], partial: [] }),
   );
 
+  const [terms, setTerms] = useState('');
   const [flag, setFlag] = useState<File | null>(null);
   const [flagError, setFlagError] = useState<string>();
   const [preview, setPreview] = useState<string>();
@@ -101,7 +105,11 @@ function LanguageRequestForm() {
     const formData = new FormData();
     formData.set(
       'data',
-      JSON.stringify({ ...values, ...fromFeatureStates(states) }),
+      JSON.stringify({
+        ...values,
+        ...fromFeatureStates(states),
+        searchParams: fromSearchTermsText(terms),
+      }),
     );
     formData.set('flag', flag);
 
@@ -185,6 +193,10 @@ function LanguageRequestForm() {
           </div>
           <p className='text-xs text-foreground/70'>{t('flagHint')}</p>
           <FieldError message={flagError} />
+        </div>
+
+        <div className='sm:col-span-2'>
+          <SearchTermsField value={terms} onChange={setTerms} />
         </div>
 
         <div className='grid content-start gap-2 sm:col-span-2'>
