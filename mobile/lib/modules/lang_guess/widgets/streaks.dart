@@ -14,13 +14,8 @@ const _fireLevels = [10, 20, 50, 100];
 // burn bigger, faster and on hotter tiles instead.
 const _flames = [0, 1, 2, 2, 2];
 const _flameSizes = [0.0, 20.0, 24.0, 30.0, 36.0];
-const _tileColors = [
-  NeoColors.secondaryBackground,
-  NeoColors.secondaryBackground,
-  NeoColors.secondaryBackground,
-  NeoColors.partial,
-  NeoColors.incorrect,
-];
+// `null` is the theme's plain surface.
+const _tileColors = [null, null, null, NeoColors.partial, NeoColors.incorrect];
 const _digitSize = 30.0;
 
 /// The web's two-tone flame (`core/components/icons/flame.tsx`).
@@ -97,7 +92,9 @@ class _StreakCounter extends StatelessWidget {
                           child: _DigitWheel(
                             digit: digit,
                             place: place,
-                            color: _tileColors[level],
+                            color:
+                                _tileColors[level] ??
+                                context.neo.secondaryBackground,
                           ),
                         ),
                     ],
@@ -112,7 +109,7 @@ class _StreakCounter extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               context.t('Game.bestStreak', {'best': '$best'}),
-              style: const TextStyle(fontSize: 12, color: Color(0xB3000000)),
+              style: TextStyle(fontSize: 12, color: context.neo.faded(0.7)),
             ),
           ],
         ],

@@ -2,22 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 /// The neobrutalism tokens of the web app (`src/app/[locale]/globals.css`),
-/// converted from oklch. Use these instead of raw colours.
+/// converted from oklch, that are the same in both themes. Use these instead
+/// of raw colours; the ones that change with the theme are in [NeoPalette].
 abstract final class NeoColors {
-  static const background = Color(0xFFDCEBFE);
-  static const secondaryBackground = Color(0xFFFFFFFF);
-  static const foreground = Color(0xFF000000);
-  static const main = Color(0xFF6EA5FF);
   static const mainForeground = Color(0xFF000000);
   static const softDet = Color(0xFF375B93);
   static const border = Color(0xFF000000);
   static const overlay = Color(0xCC000000);
 
-  /// Surface of a feature result in the guesses list.
-  static const featureSurface = Color(0xFFFDFBFB);
-
   // Game semantic colours: the one allowed exception to the palette.
-  static const correct = main;
+  static const correct = Color(0xFF6EA5FF);
   static const partial = Color(0xFFFBBF24);
   static const incorrect = Color(0xFFFF2C2C);
 
@@ -32,6 +26,53 @@ abstract final class NeoColors {
   static const absentIcon = Color(0xFF475569);
 }
 
+/// The tokens that change with the theme: `:root` and `.dark` of
+/// `globals.css`. Read them through `context.neo`.
+class NeoPalette {
+  const NeoPalette({
+    required this.background,
+    required this.secondaryBackground,
+    required this.foreground,
+    required this.main,
+    required this.featureSurface,
+  });
+
+  final Color background;
+  final Color secondaryBackground;
+  final Color foreground;
+  final Color main;
+
+  /// Surface of a feature result in the guesses list.
+  final Color featureSurface;
+
+  static const light = NeoPalette(
+    background: Color(0xFFDCEBFE),
+    secondaryBackground: Color(0xFFFFFFFF),
+    foreground: Color(0xFF000000),
+    main: Color(0xFF6EA5FF),
+    featureSurface: Color(0xFFFDFBFB),
+  );
+
+  static const dark = NeoPalette(
+    background: Color(0xFF20294B),
+    secondaryBackground: Color(0xFF1F1F1F),
+    foreground: Color(0xFFE6E6E6),
+    main: Color(0xFF3D7CE5),
+    featureSurface: Color(0xFF1F1F1F),
+  );
+
+  static NeoPalette of(Brightness brightness) =>
+      brightness == Brightness.dark ? dark : light;
+
+  /// The web's `text-foreground/<n>`: secondary text and lines.
+  Color faded(double alpha) => foreground.withValues(alpha: alpha);
+}
+
+extension NeoPaletteContext on BuildContext {
+  /// The [NeoPalette] of the current theme. Rebuilds the widget when it changes.
+  NeoPalette get neo => NeoPalette.of(Theme.of(this).brightness);
+}
+
 /// Shape tokens: 2px borders, `rounded-base` (5px) and the hard 4px shadow.
 abstract final class Neo {
   static const borderWidth = 2.0;
@@ -44,29 +85,24 @@ abstract final class Neo {
     BoxShadow(color: NeoColors.border, offset: shadowOffset),
   ];
 
-  static BoxDecoration box({
-    Color color = NeoColors.secondaryBackground,
-    bool shadow = true,
-  }) => BoxDecoration(
-    color: color,
-    border: border,
-    borderRadius: borderRadius,
-    boxShadow: shadow ? Neo.shadow : null,
-  );
+  static BoxDecoration box({required Color color, bool shadow = true}) =>
+      BoxDecoration(
+        color: color,
+        border: border,
+        borderRadius: borderRadius,
+        boxShadow: shadow ? Neo.shadow : null,
+      );
 }
 
 /// Type helpers: Dongle for the display titles, Noto Sans for the rest and a
-/// monospace face for the small uppercase eyebrows.
+/// monospace face for the small uppercase eyebrows. Without a colour they take
+/// the surrounding text's, the theme's foreground.
 abstract final class NeoText {
-  static TextStyle display(double size, {Color color = NeoColors.foreground}) =>
+  static TextStyle display(double size, {Color? color}) =>
       GoogleFonts.dongle(fontSize: size, height: 0.9, color: color);
 
-  static TextStyle heading(double size) => TextStyle(
-    fontSize: size,
-    fontWeight: FontWeight.w700,
-    color: NeoColors.foreground,
-    height: 1.1,
-  );
+  static TextStyle heading(double size) =>
+      TextStyle(fontSize: size, fontWeight: FontWeight.w700, height: 1.1);
 
   static TextStyle eyebrow({Color color = NeoColors.softDet}) =>
       GoogleFonts.robotoMono(
@@ -76,9 +112,6 @@ abstract final class NeoText {
         fontWeight: FontWeight.w500,
       );
 
-  static const muted = TextStyle(
-    fontSize: 14,
-    height: 1.5,
-    color: Color(0xCC000000),
-  );
+  static TextStyle muted(BuildContext context) =>
+      TextStyle(fontSize: 14, height: 1.5, color: context.neo.faded(0.8));
 }

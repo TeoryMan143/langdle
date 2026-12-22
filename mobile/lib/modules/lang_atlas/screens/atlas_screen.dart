@@ -76,8 +76,8 @@ class _AtlasScreenState extends State<AtlasScreen> {
     final cards = body.isEmpty ? languages.length : 0;
 
     return RefreshIndicator(
-      color: NeoColors.foreground,
-      backgroundColor: NeoColors.main,
+      color: NeoColors.mainForeground,
+      backgroundColor: context.neo.main,
       onRefresh: atlas.load,
       // Scrolling near the end loads the next batch; so does a layout that
       // leaves the end in reach (a batch too short to fill the screen).
@@ -209,7 +209,7 @@ class _Footer extends StatelessWidget {
                 'total': atlas.total,
               }),
               textAlign: TextAlign.center,
-              style: NeoText.muted,
+              style: NeoText.muted(context),
             ),
           ),
         Text(
@@ -250,7 +250,10 @@ class _Intro extends StatelessWidget {
                 style: NeoText.heading(30),
               ),
               const SizedBox(height: 12),
-              Text(context.t('PublicDataPage.intro'), style: NeoText.muted),
+              Text(
+                context.t('PublicDataPage.intro'),
+                style: NeoText.muted(context),
+              ),
             ],
           ),
         ),
@@ -270,7 +273,7 @@ class _Intro extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Eyebrow(context.t(key), color: const Color(0x99000000)),
+                    Eyebrow(context.t(key), color: context.neo.faded(0.6)),
                     Text('$value', style: NeoText.heading(28)),
                   ],
                 ),
@@ -298,7 +301,7 @@ class _LanguageCard extends StatelessWidget {
     final partial = language.partial.toSet();
 
     return NeoCard(
-      color: NeoColors.background,
+      color: context.neo.background,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -318,9 +321,9 @@ class _LanguageCard extends StatelessWidget {
                     if (language.exonym != null)
                       Text(
                         language.exonym!,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14,
-                          color: Color(0xB3000000),
+                          color: context.neo.faded(0.7),
                         ),
                       ),
                   ],
@@ -334,7 +337,7 @@ class _LanguageCard extends StatelessWidget {
             runSpacing: 8,
             children: [
               NeoPill(
-                color: NeoColors.main,
+                color: context.neo.main,
                 child: Text(
                   context.t(
                     language.active
@@ -364,7 +367,7 @@ class _LanguageCard extends StatelessWidget {
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
                   borderRadius: Neo.borderRadius,
-                  border: Border.all(color: const Color(0xB3000000)),
+                  border: Border.all(color: context.neo.faded(0.7)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

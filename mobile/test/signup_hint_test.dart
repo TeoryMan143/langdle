@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:langdle_app/core/api/api_client.dart';
 import 'package:langdle_app/core/i18n/translations.dart';
+import 'package:langdle_app/core/theme/theme_controller.dart';
 import 'package:langdle_app/main.dart';
 import 'package:langdle_app/modules/auth/auth_controller.dart';
 import 'package:langdle_app/modules/auth/auth_models.dart';
@@ -93,7 +94,13 @@ Future<void> _pumpApp(WidgetTester tester, {bool signIn = false}) async {
   });
 
   await tester.pumpWidget(
-    LangdleApp(key: UniqueKey(), api: api, locale: locale, auth: auth),
+    LangdleApp(
+      key: UniqueKey(),
+      api: api,
+      locale: locale,
+      theme: ThemeController(),
+      auth: auth,
+    ),
   );
   await tester.pumpAndSettle();
 }

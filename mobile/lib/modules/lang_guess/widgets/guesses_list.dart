@@ -22,13 +22,13 @@ class GuessesList extends StatelessWidget {
     final guesses = game.guesses;
 
     return Container(
-      decoration: Neo.box(),
+      decoration: Neo.box(color: context.neo.secondaryBackground),
       clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            color: NeoColors.main,
+            color: context.neo.main,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: Row(
               children: [
@@ -41,7 +41,7 @@ class GuessesList extends StatelessWidget {
           const Divider(height: Neo.borderWidth, thickness: Neo.borderWidth),
           if (guesses.isEmpty)
             Container(
-              color: NeoColors.background,
+              color: context.neo.background,
               padding: const EdgeInsets.all(24),
               child: Text(
                 context.t('Game.firstGuess'),
@@ -85,7 +85,7 @@ class _GuessRow extends StatelessWidget {
     ];
 
     return Container(
-      color: NeoColors.background,
+      color: context.neo.background,
       padding: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -161,7 +161,7 @@ class _Hints extends StatelessWidget {
       children: [
         if (distance != null)
           NeoPill(
-            color: NeoColors.featureSurface,
+            color: context.neo.featureSurface,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -185,7 +185,7 @@ class _Hints extends StatelessWidget {
           ),
         if (relation case (final key, final icon, final color))
           NeoPill(
-            color: NeoColors.featureSurface,
+            color: context.neo.featureSurface,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [

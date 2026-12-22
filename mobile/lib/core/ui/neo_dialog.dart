@@ -20,7 +20,7 @@ Future<void> showNeoDialog(
       insetPadding: const EdgeInsets.all(24),
       child: Container(
         padding: const EdgeInsets.all(24),
-        decoration: Neo.box(color: NeoColors.background),
+        decoration: Neo.box(color: context.neo.background),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -62,14 +62,14 @@ Future<bool> showNeoConfirm(
       insetPadding: const EdgeInsets.all(24),
       child: Container(
         padding: const EdgeInsets.all(24),
-        decoration: Neo.box(color: NeoColors.background),
+        decoration: Neo.box(color: context.neo.background),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(title, style: NeoText.heading(22)),
             const SizedBox(height: 10),
-            Text(description, style: NeoText.muted),
+            Text(description, style: NeoText.muted(context)),
             const SizedBox(height: 20),
             Wrap(
               alignment: WrapAlignment.end,

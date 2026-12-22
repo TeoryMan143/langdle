@@ -38,11 +38,12 @@ mobile/
       config.dart    API_BASE_URL
       api/           ApiClient + ApiException: the only HTTP code
       i18n/          LocaleController, context.t()
-      theme/         tokens.dart (the design tokens), app_theme.dart
+      theme/         tokens.dart (the design tokens), app_theme.dart (light
+                     and dark), theme_controller.dart (the chosen theme)
       ui/            the kit: NeoButton, NeoCard, NeoPill, Eyebrow, showNeoDialog,
                      showNeoConfirm, LangFlag, FeatureResult, FeatureStatusChip,
                      NeoLoading, NeoError
-      shell/         header, locale picker, bottom tab bar
+      shell/         header, theme switch, locale picker, bottom tab bar
       models/        types shared across modules (LanguageName, Language,
                      Country)
       search/        the language search ranking, ported from the web, and
@@ -96,7 +97,11 @@ A widget used by more than one module moves to `core/ui/`, a model to
 5. **Follow the design system.** The rules in
    [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) apply as they are: use the kit in
    `core/ui` before writing a widget, and build new ones only from
-   `NeoColors`, `Neo` (2px border, 5px radius, hard 4px shadow) and `NeoText`.
+   `NeoColors`, `context.neo` (the `NeoPalette` of the current theme), `Neo`
+   (2px border, 5px radius, hard 4px shadow) and `NeoText`. A colour that
+   differs between light and dark comes from `context.neo`, never from a
+   constant, or the dark theme breaks; secondary text is
+   `context.neo.faded(…)`, not a translucent black.
    No Material elevation, blurred shadows, ripples or default Material look on
    pressable elements. The press-into-the-shadow animation of `NeoButton`
    replaces the web hover. The game's green / amber / red stay the one colour
@@ -115,7 +120,9 @@ A widget used by more than one module moves to `core/ui/`, a model to
    controller that notifies after async work guards against being disposed
    (see `GameController._notify`).
 9. **Storage is per device.** `shared_preferences` is for things like the
-   chosen locale and the saved daily game (`day-save`). Session tokens and
+   chosen locale, the chosen theme (`theme`: `dark` / `light`, none follows
+   the system, like the web's `localStorage`) and the saved daily game
+   (`day-save`). Session tokens and
    anything secret go in the platform keychain (`flutter_secure_storage`),
    never in `shared_preferences`.
 10. **Game rules match the web.** Same attempt limit (`GameController.maxAttempts`

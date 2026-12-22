@@ -50,14 +50,17 @@ class HowToPlayScreen extends StatelessWidget {
               const SizedBox(height: 10),
               Text(t('title'), style: NeoText.heading(34)),
               const SizedBox(height: 14),
-              Text(t('intro'), style: NeoText.muted.copyWith(fontSize: 16)),
+              Text(
+                t('intro'),
+                style: NeoText.muted(context).copyWith(fontSize: 16),
+              ),
               const SizedBox(height: 20),
               Wrap(
                 spacing: 12,
                 runSpacing: 12,
                 children: [
                   NeoButton(
-                    color: NeoColors.secondaryBackground,
+                    color: context.neo.secondaryBackground,
                     onPressed: () => context.go('/'),
                     child: Text(t('ctaDaily')),
                   ),
@@ -93,7 +96,7 @@ class HowToPlayScreen extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         NeoCard(
-          color: NeoColors.main,
+          color: context.neo.main,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -101,7 +104,7 @@ class HowToPlayScreen extends StatelessWidget {
               const SizedBox(height: 10),
               Text(t('example.title'), style: NeoText.heading(24)),
               const SizedBox(height: 10),
-              Text(t('example.copy'), style: NeoText.muted),
+              Text(t('example.copy'), style: NeoText.muted(context)),
               const SizedBox(height: 16),
               for (final (id, match) in _exampleFeatures) ...[
                 Align(
@@ -123,7 +126,7 @@ class HowToPlayScreen extends StatelessWidget {
                   children: [
                     Eyebrow(t('example.attempt')),
                     const SizedBox(height: 4),
-                    Text(t('example.note'), style: NeoText.muted),
+                    Text(t('example.note'), style: NeoText.muted(context)),
                   ],
                 ),
               ),
@@ -144,7 +147,7 @@ class HowToPlayScreen extends StatelessWidget {
               const SizedBox(height: 8),
               Text(t('modes.title'), style: NeoText.heading(28)),
               const SizedBox(height: 10),
-              Text(t('modes.copy'), style: NeoText.muted),
+              Text(t('modes.copy'), style: NeoText.muted(context)),
               const SizedBox(height: 20),
               _ModeCard(
                 icon: Icons.calendar_month_rounded,
@@ -169,7 +172,7 @@ class HowToPlayScreen extends StatelessWidget {
               const SizedBox(height: 8),
               Text(t('hints.title'), style: NeoText.heading(28)),
               const SizedBox(height: 10),
-              Text(t('hints.copy'), style: NeoText.muted),
+              Text(t('hints.copy'), style: NeoText.muted(context)),
               const SizedBox(height: 20),
               for (final (key, icon) in _hints) ...[
                 _HintCard(icon: icon, hint: key),
@@ -187,7 +190,7 @@ class HowToPlayScreen extends StatelessWidget {
               const SizedBox(height: 8),
               Text(t('features.title'), style: NeoText.heading(28)),
               const SizedBox(height: 10),
-              Text(t('features.copy'), style: NeoText.muted),
+              Text(t('features.copy'), style: NeoText.muted(context)),
               const SizedBox(height: 16),
               Wrap(
                 spacing: 8,
@@ -195,16 +198,16 @@ class HowToPlayScreen extends StatelessWidget {
                 children: [
                   for (final category in _featureCategories)
                     NeoPill(
-                      color: NeoColors.main,
+                      color: context.neo.main,
                       child: Text(
                         t('features.list.$category').toUpperCase(),
-                        style: NeoText.eyebrow(color: NeoColors.foreground),
+                        style: NeoText.eyebrow(color: NeoColors.mainForeground),
                       ),
                     ),
                 ],
               ),
               const SizedBox(height: 16),
-              Text(t('features.sources'), style: NeoText.muted),
+              Text(t('features.sources'), style: NeoText.muted(context)),
             ],
           ),
         ),
@@ -242,11 +245,11 @@ class _HintCard extends StatelessWidget {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: NeoColors.main,
+                  color: context.neo.main,
                   shape: BoxShape.circle,
                   border: Neo.border,
                 ),
-                child: Icon(icon, color: NeoColors.foreground, size: 18),
+                child: Icon(icon, color: NeoColors.mainForeground, size: 18),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -258,7 +261,7 @@ class _HintCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          Text(context.t('$key.copy'), style: NeoText.muted),
+          Text(context.t('$key.copy'), style: NeoText.muted(context)),
         ],
       ),
     );
@@ -289,7 +292,7 @@ class _StatusCard extends StatelessWidget {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: NeoColors.secondaryBackground,
+                  color: context.neo.secondaryBackground,
                   shape: BoxShape.circle,
                   border: Neo.border,
                 ),
@@ -304,7 +307,7 @@ class _StatusCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          Text(context.t('$key.copy'), style: NeoText.muted),
+          Text(context.t('$key.copy'), style: NeoText.muted(context)),
         ],
       ),
     );
@@ -336,7 +339,7 @@ class _ModeCard extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: NeoColors.secondaryBackground,
+              color: context.neo.secondaryBackground,
               shape: BoxShape.circle,
               border: Neo.border,
             ),
@@ -347,7 +350,7 @@ class _ModeCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(t('title'), style: NeoText.heading(22)),
           const SizedBox(height: 8),
-          Text(t('copy'), style: NeoText.muted),
+          Text(t('copy'), style: NeoText.muted(context)),
           const SizedBox(height: 16),
           Row(
             children: [

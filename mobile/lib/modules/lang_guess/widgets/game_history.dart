@@ -39,7 +39,7 @@ class GameHistory extends StatelessWidget {
                 Expanded(
                   child: Text(
                     context.t('AccountPage.unknownError'),
-                    style: NeoText.muted,
+                    style: NeoText.muted(context),
                   ),
                 ),
                 NeoButton(
@@ -50,7 +50,10 @@ class GameHistory extends StatelessWidget {
               ],
             )
           else if (records.isEmpty)
-            Text(context.t('AccountPage.noGames'), style: NeoText.muted)
+            Text(
+              context.t('AccountPage.noGames'),
+              style: NeoText.muted(context),
+            )
           else
             for (final record in records) ...[
               _RecordCard(record: record),

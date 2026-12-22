@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/i18n/translations.dart';
+import '../../../core/theme/tokens.dart';
 
 /// Countdown to the next daily language, which rolls at 00:00 UTC.
 class DailyTimer extends StatefulWidget {
@@ -65,7 +66,7 @@ class _DailyTimerState extends State<DailyTimer> {
           ),
         ],
       ),
-      style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280)),
+      style: TextStyle(fontSize: 13, color: context.neo.faded(0.6)),
     );
   }
 }

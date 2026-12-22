@@ -58,7 +58,7 @@ class _AuthTextFieldState extends State<AuthTextField> {
                   _obscured ? 'Mobile.showPassword' : 'Mobile.hidePassword',
                 ),
                 style: IconButton.styleFrom(overlayColor: Colors.transparent),
-                color: NeoColors.foreground,
+                color: context.neo.foreground,
                 icon: Icon(
                   _obscured
                       ? Icons.visibility_outlined

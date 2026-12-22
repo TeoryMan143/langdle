@@ -8,14 +8,16 @@ class NeoCard extends StatelessWidget {
   const NeoCard({
     super.key,
     required this.child,
-    this.color = NeoColors.secondaryBackground,
+    this.color,
     this.shadow = true,
     this.padding = const EdgeInsets.all(20),
     this.width,
   });
 
   final Widget child;
-  final Color color;
+
+  /// Defaults to the theme's `secondaryBackground`.
+  final Color? color;
   final bool shadow;
   final EdgeInsetsGeometry padding;
   final double? width;
@@ -25,7 +27,10 @@ class NeoCard extends StatelessWidget {
     return Container(
       width: width,
       padding: padding,
-      decoration: Neo.box(color: color, shadow: shadow),
+      decoration: Neo.box(
+        color: color ?? context.neo.secondaryBackground,
+        shadow: shadow,
+      ),
       child: child,
     );
   }
@@ -46,21 +51,19 @@ class Eyebrow extends StatelessWidget {
 
 /// A rounded pill with the 2px border, used for badges and tags.
 class NeoPill extends StatelessWidget {
-  const NeoPill({
-    super.key,
-    required this.child,
-    this.color = NeoColors.secondaryBackground,
-  });
+  const NeoPill({super.key, required this.child, this.color});
 
   final Widget child;
-  final Color color;
+
+  /// Defaults to the theme's `secondaryBackground`.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
-        color: color,
+        color: color ?? context.neo.secondaryBackground,
         borderRadius: BorderRadius.circular(999),
         border: Neo.border,
       ),
