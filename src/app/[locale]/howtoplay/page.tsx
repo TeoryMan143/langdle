@@ -58,13 +58,13 @@ function StatusCard({
       ? 'text-emerald-700'
       : status === 'partial'
         ? 'text-amber-700'
-        : 'text-slate-600';
+        : 'text-foreground/70';
 
   return (
     <article className='rounded-base border-2 border-border bg-secondary-background p-5 shadow-shadow'>
       <div className='flex items-center gap-3'>
         <span
-          className={`flex size-9 items-center justify-center rounded-full border-2 border-border bg-white ${tone}`}
+          className={`flex size-9 items-center justify-center rounded-full border-2 border-border bg-secondary-background ${tone}`}
         >
           <Icon className='size-4' strokeWidth={2.5} />
         </span>
@@ -91,7 +91,7 @@ function HintCard({
   copy: string;
 }) {
   return (
-    <article className='rounded-base border-2 border-border bg-white p-5'>
+    <article className='rounded-base border-2 border-border bg-secondary-background p-5'>
       <div className='flex items-center gap-3'>
         <span className='flex size-9 items-center justify-center rounded-full border-2 border-border bg-main'>
           <Icon className='size-4 text-foreground' strokeWidth={2.5} />
@@ -124,7 +124,7 @@ function ModeCard({
       className='group flex h-full flex-col justify-between rounded-base border-2 border-border bg-main p-6 shadow-shadow transition-transform duration-200 hover:-translate-x-boxShadowX hover:-translate-y-boxShadowY hover:shadow-none'
     >
       <div>
-        <div className='mb-4 inline-flex size-11 items-center justify-center rounded-full border-2 border-border bg-white'>
+        <div className='mb-4 inline-flex size-11 items-center justify-center rounded-full border-2 border-border bg-secondary-background'>
           <Icon className='size-5 text-foreground' strokeWidth={2.25} />
         </div>
         <p className='font-mono text-[11px] uppercase tracking-[0.2em] text-soft-det'>
@@ -173,7 +173,10 @@ export default async function HowToPlayPage() {
 
           <div className='mt-6 flex flex-wrap gap-3'>
             <Link
-              className={cn(buttonVariants(), 'bg-white hover:bg-white/90')}
+              className={cn(
+                buttonVariants(),
+                'bg-secondary-background text-foreground hover:bg-secondary-background/90',
+              )}
               href='/'
             >
               {t('ctaDaily')}
@@ -187,7 +190,7 @@ export default async function HowToPlayPage() {
           </div>
 
           <div className='mt-8 grid gap-4 sm:grid-cols-3'>
-            <div className='rounded-base border-2 border-border bg-white p-4'>
+            <div className='rounded-base border-2 border-border bg-secondary-background p-4'>
               <p className='font-mono text-[11px] uppercase tracking-[0.2em] text-soft-det'>
                 {t('quickStat.dailyLabel')}
               </p>
@@ -195,7 +198,7 @@ export default async function HowToPlayPage() {
                 {t('quickStat.dailyValue')}
               </p>
             </div>
-            <div className='rounded-base border-2 border-border bg-white p-4'>
+            <div className='rounded-base border-2 border-border bg-secondary-background p-4'>
               <p className='font-mono text-[11px] uppercase tracking-[0.2em] text-soft-det'>
                 {t('quickStat.guessesLabel')}
               </p>
@@ -203,7 +206,7 @@ export default async function HowToPlayPage() {
                 {t('quickStat.guessesValue')}
               </p>
             </div>
-            <div className='rounded-base border-2 border-border bg-white p-4'>
+            <div className='rounded-base border-2 border-border bg-secondary-background p-4'>
               <p className='font-mono text-[11px] uppercase tracking-[0.2em] text-soft-det'>
                 {t('quickStat.modesLabel')}
               </p>
@@ -231,7 +234,7 @@ export default async function HowToPlayPage() {
             ))}
           </div>
 
-          <div className='mt-5 rounded-base border-2 border-border bg-white px-4 py-3'>
+          <div className='mt-5 rounded-base border-2 border-border bg-secondary-background px-4 py-3'>
             <p className='font-mono text-[11px] uppercase tracking-[0.2em] text-soft-det'>
               {t('example.attempt')}
             </p>
@@ -317,7 +320,7 @@ export default async function HowToPlayPage() {
         </div>
       </section>
 
-      <section className='mt-6 rounded-base border-2 border-border bg-white p-6 shadow-shadow md:p-8'>
+      <section className='mt-6 rounded-base border-2 border-border bg-secondary-background p-6 shadow-shadow md:p-8'>
         <p className='font-mono text-[11px] uppercase tracking-[0.25em] text-soft-det'>
           {t('features.eyebrow')}
         </p>

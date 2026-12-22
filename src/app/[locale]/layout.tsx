@@ -8,6 +8,7 @@ import Footer from '@/core/components/main/footer';
 import Header from '@/core/components/main/header';
 import Providers from '@/core/components/main/providers';
 import { noto } from '@/core/lib/fonts';
+import { themeScript } from '@/core/lib/theme';
 import { routing } from '@/i18n/routing';
 import InstallAppDialog from '@/modules/app-install/components/install-app-dialog';
 import { auth } from '@/modules/auth/actions';
@@ -62,11 +63,16 @@ export default async function RootLayout({
   const sessionData = await auth();
 
   return (
-    <html lang={locale}>
-      {/* <head>
-        <script src='https://unpkg.com/react-scan/dist/auto.global.js' />
-      </head> */}
-      <body className={`${noto.className} antialiased relative`}>
+    // The theme script sets `.dark` on <html> before React hydrates it.
+    <html lang={locale} suppressHydrationWarning>
+      <head>
+        {/* <script src='https://unpkg.com/react-scan/dist/auto.global.js' /> */}
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a constant of ours */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body
+        className={`${noto.className} antialiased relative bg-secondary-background text-foreground`}
+      >
         <div className='isolate flex flex-col min-h-dvh'>
           <Providers sessionData={sessionData}>
             <NextIntlClientProvider>

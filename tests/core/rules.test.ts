@@ -34,6 +34,7 @@ const FORBIDDEN_UTILITIES: Array<[RegExp, string]> = [
   [/^border-(black|gray-\d+)$/, 'border-border'],
   [/^border-border\/\d+$/, 'border-border'],
   [/^(text|bg|border)-gray-\d+$/, 'text-foreground/…, bg-secondary-background'],
+  [/^bg-white(\/\d+)?$/, 'bg-secondary-background (white only in light)'],
   [/^text-red-(?!950$)\d+$/, 'text-danger'],
   [/^(text|bg|border)-\[#[0-9a-f]+\]$/i, 'a theme token'],
   [/^shadow-(sm|md|lg|xl|2xl)$/, 'shadow-shadow'],

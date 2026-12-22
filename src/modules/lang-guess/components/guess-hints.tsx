@@ -15,7 +15,7 @@ const RELATION = {
 } as const;
 
 const pill =
-  'inline-flex items-center gap-1 rounded-base border-2 border-border bg-white px-1.5 py-0.5 text-xs';
+  'inline-flex items-center gap-1 rounded-base border-2 border-border bg-secondary-background px-1.5 py-0.5 text-xs';
 
 /** A folded guess row's card: its hints and its match counts share it. */
 export const FOLDED_CARD =

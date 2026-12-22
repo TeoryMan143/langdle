@@ -43,7 +43,7 @@ The theme is defined in `src/app/[locale]/globals.css` (`:root`, `.dark` and
 
 | Concern | Use | Don't use |
 | --- | --- | --- |
-| Surfaces | `bg-background` (page), `bg-secondary-background` (cards, inputs), `bg-main` (accent / primary), `bg-overlay` (behind modals) | `bg-gray-*`, arbitrary hex/oklch |
+| Surfaces | `bg-secondary-background` (the page, cards, inputs), `bg-background` (tinted panels), `bg-main` (accent / primary), `bg-overlay` (behind modals) | `bg-white`, `bg-gray-*`, arbitrary hex/oklch |
 | Text | `text-foreground` (`text-foreground/70` for secondary text), `text-main-foreground` on `bg-main`, `text-soft-det` for muted eyebrows, `text-danger` for errors (field messages, failed states) | `text-gray-*`, `text-red-*` |
 | Borders | `border-2 border-border` (always 2px, always the border token) | `border` (1px), `border-black`, coloured borders for structure |
 | Radius | `rounded-base`; `rounded-full` only for pills (feature chips, badges, round icon holders), like the app's `NeoPill` | `rounded-sm/md/lg/xl/2xl/3xl/4xl`, arbitrary `rounded-[…]` |
@@ -51,14 +51,28 @@ The theme is defined in `src/app/[locale]/globals.css` (`:root`, `.dark` and
 | Weight | `font-base` (500) for body, `font-heading` (700) for titles and labels | `font-medium`, `font-semibold` |
 | Focus | `focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2` | removing focus styles |
 
+### Dark theme
+
+Every token has a dark value under `.dark`. The layout's inline script
+(`core/lib/theme.ts`) puts `.dark` on `<html>` before the first paint: the
+`theme` saved in `localStorage` (`dark` / `light`), else the system's
+`prefers-color-scheme`. `ThemeSwitch` (`core/components/main`) sits next to the
+`LocaleSelector`, in the header and in the phone menu, and saves the choice.
+Build with tokens and a new screen is dark for free; a raw colour (`bg-white`,
+`text-black`) is what breaks it. A light surface holding a button needs
+`text-foreground` with it: `buttonVariants()` writes `text-main-foreground`,
+black in both themes, for text on `bg-main`.
+
 Semantic status colours (the green / amber / red of the game's feature
 matches) are the one allowed exception to the palette; they still sit inside
 `border-2 border-border` shapes.
 
 ### The mobile mirror
 
-The Flutter app restates these tokens in `mobile/lib/core/theme/tokens.dart`
-(`NeoColors`, `Neo`, `NeoText`), converted from oklch to hex. Changing a colour,
+The Flutter app restates these tokens in `mobile/lib/core/theme/tokens.dart`,
+converted from oklch to hex: `NeoColors` for the ones both themes share,
+`NeoPalette` (`light` and `dark`, read with `context.neo`) for the ones `.dark`
+changes, `Neo` and `NeoText`. Changing a colour,
 the border width, the radius or the shadow in `globals.css` means changing
 `tokens.dart` in the same change, or the two clients drift apart. `--danger`
 is the game's "incorrect" red, `NeoColors.incorrect` in the app, which already

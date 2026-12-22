@@ -24,7 +24,7 @@ function FeatureDescriptionTooltip({
     <Tooltip handle={handle}>
       {({ payload }) =>
         payload ? (
-          <TooltipContent className='bg-white'>
+          <TooltipContent className='bg-secondary-background'>
             {t(payload as LangFeatures)}
           </TooltipContent>
         ) : null

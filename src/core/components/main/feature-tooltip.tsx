@@ -21,7 +21,9 @@ function FeatureToolTip({ feature, children }: Props) {
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger render={<div />}>{children}</TooltipTrigger>
-        <TooltipContent className='bg-white'>{description}</TooltipContent>
+        <TooltipContent className='bg-secondary-background'>
+          {description}
+        </TooltipContent>
       </Tooltip>
     </TooltipProvider>
   );
