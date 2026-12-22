@@ -65,7 +65,7 @@ export default async function PrivacyPage() {
       {Object.entries(SECTIONS).map(([section, blocks]) => (
         <section
           key={section}
-          className='mt-6 rounded-base border-2 border-border bg-white p-6 md:p-8'
+          className='mt-6 rounded-base border-2 border-border bg-secondary-background p-6 md:p-8'
         >
           <h2 className='text-2xl font-heading text-foreground'>
             {t(`sections.${section}.title`)}

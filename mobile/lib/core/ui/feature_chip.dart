@@ -44,7 +44,7 @@ class FeatureResult extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
-          color: NeoColors.featureSurface,
+          color: context.neo.featureSurface,
           borderRadius: BorderRadius.circular(3),
           border: Border.all(color: NeoColors.softDet),
           boxShadow: const [
@@ -98,9 +98,9 @@ class FeatureStatusChip extends StatelessWidget {
         NeoColors.partialText,
       ),
       FeatureStatus.absent => (
-        NeoColors.secondaryBackground,
+        context.neo.secondaryBackground,
         NeoColors.border,
-        const Color(0xA6000000),
+        context.neo.faded(0.65),
       ),
     };
 

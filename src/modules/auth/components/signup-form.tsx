@@ -135,7 +135,10 @@ function SignUpForm() {
           {isLoading ? t('creatingAccount') : t('createAccount')}{' '}
         </Button>
         <a
-          className={cn(buttonVariants(), 'bg-white')}
+          className={cn(
+            buttonVariants(),
+            'bg-secondary-background text-foreground',
+          )}
           href={withNext('/api/auth/google', next)}
         >
           <Google />

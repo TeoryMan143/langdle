@@ -26,6 +26,15 @@ export function createLanguageRequestSchema(t: (key: string) => string) {
         .transform(value => (value ? value : undefined)),
       features: z.enum(langFeatures).array(),
       partial: z.enum(langFeatures).array(),
+      /** Other names players may type for it; the API adds name, exonym and code. */
+      searchParams: z
+        .string()
+        .trim()
+        .min(1)
+        .max(60)
+        .array()
+        .max(20)
+        .default([]),
       description: z.string().trim().min(1, t('descriptionRequired')).max(1000),
     })
     .refine(

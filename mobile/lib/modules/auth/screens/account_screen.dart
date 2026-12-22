@@ -83,8 +83,8 @@ class AccountScreen extends StatelessWidget {
     }
 
     return RefreshIndicator(
-      color: NeoColors.foreground,
-      backgroundColor: NeoColors.main,
+      color: NeoColors.mainForeground,
+      backgroundColor: context.neo.main,
       onRefresh: () => Future.wait([
         auth.refreshUser(),
         context.read<ProfileController>().load(),
@@ -113,8 +113,8 @@ class AccountScreen extends StatelessWidget {
                     ),
                     if (user.admin) ...[
                       const SizedBox(width: 10),
-                      const NeoPill(
-                        color: NeoColors.main,
+                      NeoPill(
+                        color: context.neo.main,
                         child: Icon(Icons.verified_user_rounded, size: 16),
                       ),
                     ],

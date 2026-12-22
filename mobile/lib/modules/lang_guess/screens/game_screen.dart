@@ -31,8 +31,8 @@ class GameScreen extends StatelessWidget {
       GameStatus.loading => const NeoLoading(),
       GameStatus.error => NeoError(error: game.error!, onRetry: game.start),
       _ => RefreshIndicator(
-        color: NeoColors.foreground,
-        backgroundColor: NeoColors.main,
+        color: NeoColors.mainForeground,
+        backgroundColor: context.neo.main,
         onRefresh: game.start,
         child: ListView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -158,7 +158,7 @@ class _HintUnlocks extends StatelessWidget {
           Text(
             context.t('Game.unlockCost'),
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12, color: Color(0xFF4B5563)),
+            style: TextStyle(fontSize: 12, color: context.neo.faded(0.7)),
           ),
         ],
       ),
@@ -176,7 +176,7 @@ class _HintUnlocks extends StatelessWidget {
     final shown = claimed ? Icons.check_rounded : icon;
     final button = NeoButton(
       variant: claimed ? NeoButtonVariant.noShadow : NeoButtonVariant.neutral,
-      color: claimed ? NeoColors.main : null,
+      color: claimed ? context.neo.main : null,
       semanticLabel: claimed
           ? '${context.t(key)} (${context.t('Game.hintClaimed')})'
           : null,
@@ -234,7 +234,7 @@ class _Status extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final game = context.watch<GameController>();
-    const style = TextStyle(color: Color(0xFF4B5563));
+    final style = TextStyle(color: context.neo.faded(0.7));
 
     if (!game.finished) {
       return Text(

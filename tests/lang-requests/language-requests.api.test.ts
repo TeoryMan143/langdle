@@ -112,6 +112,19 @@ describe('POST /lang/language-requests', () => {
     expect(stored).toMatchObject({ code: 'eu', locale: 'es' });
   });
 
+  test('stores the search terms the requester suggests', async () => {
+    const { token } = await createTestUser();
+
+    const res = await postRequest(
+      token,
+      requestForm({ searchParams: ['Vasco', 'Basque'] }),
+    );
+
+    expect(res.body.searchParams).toEqual(['Vasco', 'Basque']);
+    const [stored] = await db.select().from(languageRequestTable);
+    expect(stored.searchParams).toEqual(['Vasco', 'Basque']);
+  });
+
   test('refuses a language that is already in the game', async () => {
     await seedLanguage('eu');
     const { token } = await createTestUser();
@@ -316,6 +329,27 @@ describe('reviewing a language request', () => {
 
     expect(sendEmail).toHaveBeenCalledOnce();
     expect(vi.mocked(sendEmail).mock.calls[0][0].to).toBe(author.user.email);
+  });
+
+  test('accepting adds the suggested search terms to the language', async () => {
+    const author = await createTestUser();
+    const admin = await createTestAdmin();
+    await postRequest(
+      author.token,
+      requestForm({ searchParams: ['Vasco', 'Basque'] }),
+    );
+    const [request] = await db.select().from(languageRequestTable);
+
+    await api('PUT', `/lang/language-requests/${request.id}/accept`, {
+      token: admin.token,
+    });
+
+    expect((await getStoredLanguage('eu'))?.searchParams).toEqual([
+      'Euskara',
+      'Basque',
+      'eu',
+      'Vasco',
+    ]);
   });
 
   test('a failed flag copy releases the request and creates nothing', async () => {

@@ -30,7 +30,7 @@ class AddPermissionScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
       children: [
         NeoCard(
-          color: granted ? NeoColors.main : NeoColors.secondaryBackground,
+          color: granted ? context.neo.main : context.neo.secondaryBackground,
           child: Column(
             children: [
               Icon(
@@ -64,7 +64,7 @@ class AddPermissionScreen extends StatelessWidget {
                     'lang': language.name,
                   }),
                   textAlign: TextAlign.center,
-                  style: NeoText.muted,
+                  style: NeoText.muted(context),
                 ),
               ] else
                 Text(

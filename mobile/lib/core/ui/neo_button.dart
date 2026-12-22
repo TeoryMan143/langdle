@@ -57,10 +57,14 @@ class _NeoButtonState extends State<NeoButton> {
     final surface =
         widget.color ??
         switch (widget.variant) {
-          NeoButtonVariant.main => NeoColors.main,
+          NeoButtonVariant.main => context.neo.main,
           NeoButtonVariant.neutral ||
-          NeoButtonVariant.noShadow => NeoColors.secondaryBackground,
+          NeoButtonVariant.noShadow => context.neo.secondaryBackground,
         };
+    // Black on `main` in both themes, like the web's `text-main-foreground`.
+    final ink = surface == context.neo.main
+        ? NeoColors.mainForeground
+        : context.neo.foreground;
 
     return Semantics(
       button: true,
@@ -88,13 +92,13 @@ class _NeoButtonState extends State<NeoButton> {
             boxShadow: hasShadow && !pressed ? Neo.shadow : const [],
           ),
           child: DefaultTextStyle.merge(
-            style: const TextStyle(
-              color: NeoColors.foreground,
+            style: TextStyle(
+              color: ink,
               fontWeight: FontWeight.w500,
               fontSize: 15,
             ),
             child: IconTheme.merge(
-              data: const IconThemeData(color: NeoColors.foreground, size: 20),
+              data: IconThemeData(color: ink, size: 20),
               child: widget.child,
             ),
           ),

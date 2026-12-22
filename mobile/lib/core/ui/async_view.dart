@@ -42,7 +42,7 @@ class NeoError extends StatelessWidget {
               Text(
                 errorMessage(context, error),
                 textAlign: TextAlign.center,
-                style: NeoText.muted,
+                style: NeoText.muted(context),
               ),
               const SizedBox(height: 16),
               NeoButton(

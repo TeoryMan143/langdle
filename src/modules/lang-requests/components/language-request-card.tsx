@@ -44,6 +44,13 @@ async function LanguageRequestCard({ request, author, children }: Props) {
         <ChangeRequestStateBadge state={request.state} />
       </header>
 
+      {request.searchParams.length > 0 && (
+        <p className='text-sm'>
+          <span className='font-heading'>{t('searchParams')}: </span>
+          {request.searchParams.join(', ')}
+        </p>
+      )}
+
       {groups.map(group => (
         <div key={group.key} className='space-y-1'>
           <p className='font-heading text-sm'>

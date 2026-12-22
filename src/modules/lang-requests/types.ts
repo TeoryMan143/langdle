@@ -94,6 +94,7 @@ export type LanguageRequestDTO = {
   exonym: string | null;
   features: LangFeatures[];
   partial: LangFeatures[];
+  searchParams: string[];
   description: string;
   /**
    * Public URL of the flag: the upload while pending, the published flag once

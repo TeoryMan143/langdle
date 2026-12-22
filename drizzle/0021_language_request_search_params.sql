@@ -1,0 +1,1 @@
+ALTER TABLE "language_request" ADD COLUMN "search_params" text[] DEFAULT '{}' NOT NULL;

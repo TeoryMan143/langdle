@@ -79,7 +79,10 @@ class _GuessSearchState extends State<GuessSearch> {
                       horizontal: 12,
                       vertical: 8,
                     ),
-                    decoration: Neo.box(shadow: false),
+                    decoration: Neo.box(
+                      color: context.neo.secondaryBackground,
+                      shadow: false,
+                    ),
                     child: Text(
                       context.t(game.hint!),
                       textAlign: TextAlign.center,
@@ -167,7 +170,10 @@ class _Results extends StatelessWidget {
 
     return Container(
       constraints: const BoxConstraints(maxHeight: 220),
-      decoration: Neo.box(shadow: false),
+      decoration: Neo.box(
+        color: context.neo.secondaryBackground,
+        shadow: false,
+      ),
       clipBehavior: Clip.antiAlias,
       child: results.isEmpty
           ? Padding(
@@ -235,7 +241,7 @@ class _ResultRowState extends State<_ResultRow> {
       onTapCancel: () => _setPressed(false),
       onTap: widget.onTap,
       child: ColoredBox(
-        color: _pressed ? NeoColors.main : Colors.transparent,
+        color: _pressed ? context.neo.main : Colors.transparent,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),
           child: widget.child,

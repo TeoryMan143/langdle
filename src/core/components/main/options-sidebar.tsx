@@ -21,6 +21,7 @@ import {
 } from '../ui/drawer';
 import LangDataAllowed from './lang-data-allowed';
 import LocaleSelector from './locale-selector';
+import ThemeSwitch from './theme-switch';
 
 function OptionsSidebar() {
   const { session } = useAuth();
@@ -34,7 +35,7 @@ function OptionsSidebar() {
       <DrawerTrigger
         render={
           <Button
-            className='bg-white hover:bg-background'
+            className='bg-secondary-background text-foreground hover:bg-background'
             variant='noShadow'
             size='icon'
           />
@@ -64,7 +65,10 @@ function OptionsSidebar() {
             </SidebarLink>
           </LangDataAllowed>
         </ul>
-        <LocaleSelector className='absolute bottom-2 right-1.5 max-w-[90%]' />
+        <div className='absolute bottom-2 right-1.5 flex items-center gap-3 max-w-[90%]'>
+          <ThemeSwitch />
+          <LocaleSelector className='min-w-0' />
+        </div>
       </DrawerContent>
     </Drawer>
   );
@@ -81,7 +85,7 @@ function SidebarLink({
     <li className='relative rounded-base overflow-clip'>
       <Link
         href={href}
-        className='text-lg text-foreground/70 hover:text-black group bg-none transition-colors'
+        className='text-lg text-foreground/70 hover:text-main-foreground group bg-none transition-colors'
       >
         <div className='absolute h-[150%] bg-main w-full scale-x-0 group-hover:scale-x-100 transition-transform' />
         <div className='z-40 relative flex gap-2 items-center justify-center py-2'>

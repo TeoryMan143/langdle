@@ -19,6 +19,7 @@
     "data": "Datos",
     "home": "Inicio",
     "loading": "Cargando",
+    "darkTheme": "Tema oscuro",
     "selectLanguage": "Selecciona un idioma"
   },
   "Footer": {
@@ -591,7 +592,9 @@
     "removeLocation": "Quitar ubicación",
     "viewOnMap": "Ver en el mapa",
     "invalidLocation": "Cada ubicación necesita una latitud entre -90 y 90 y una longitud entre -180 y 180",
-    "status": "Estatus"
+    "status": "Estatus",
+    "searchParams": "Términos de búsqueda",
+    "searchParamsHint": "Otros nombres con los que los jugadores pueden buscarlo, separados por comas."
   },
   "AccountPage": {
     "title": "Cuenta",
@@ -714,7 +717,8 @@
       "flagRequired": "La bandera es obligatoria",
       "flagType": "Usa una imagen PNG, JPEG o WebP",
       "flagSize": "La imagen pesa más de 2 MB"
-    }
+    },
+    "searchParams": "Términos de búsqueda"
   },
   "Emails": {
     "changeRequest": {

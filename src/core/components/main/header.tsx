@@ -19,10 +19,11 @@ import {
 import LangDataAllowed from './lang-data-allowed';
 import LocaleSelector from './locale-selector';
 import OptionsSidebar from './options-sidebar';
+import ThemeSwitch from './theme-switch';
 
 const navButtonClass = cn(
   buttonVariants({ variant: 'noShadow', size: 'icon' }),
-  'bg-white hover:bg-background',
+  'bg-secondary-background text-foreground hover:bg-background',
 );
 
 /** An icon-only nav button, named by its tooltip and its aria-label. */
@@ -55,7 +56,10 @@ function Header() {
 
   return (
     <header className='bg-main relative border-b-2 border-border'>
-      <LocaleSelector className='absolute top-1/2 -translate-y-1/2 left-3 z-20 w-50 truncate hidden md:inline-flex' />
+      <div className='absolute top-1/2 -translate-y-1/2 left-3 z-20 hidden md:flex items-center gap-3'>
+        <LocaleSelector className='w-50 truncate' />
+        <ThemeSwitch />
+      </div>
       <h1
         className={`${dongle.className} text-left ml-3 text-6xl lg:text-8xl lg:ml-0 text-white md:text-center relative top-1 md:top-2 overflow-clip`}
       >

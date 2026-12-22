@@ -60,7 +60,7 @@ class _LanguageSheetState extends State<_LanguageSheet> {
           height: MediaQuery.sizeOf(context).height * 0.7,
           margin: const EdgeInsets.all(16),
           padding: const EdgeInsets.all(16),
-          decoration: Neo.box(color: NeoColors.background),
+          decoration: Neo.box(color: context.neo.background),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -71,9 +71,9 @@ class _LanguageSheetState extends State<_LanguageSheet> {
                 textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
                   hintText: context.t('PublicDataPage.search.placeholder'),
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.search_rounded,
-                    color: NeoColors.foreground,
+                    color: context.neo.foreground,
                   ),
                 ),
                 onChanged: (value) => setState(() => _query = value),
@@ -81,7 +81,10 @@ class _LanguageSheetState extends State<_LanguageSheet> {
               const SizedBox(height: 12),
               Expanded(
                 child: Container(
-                  decoration: Neo.box(shadow: false),
+                  decoration: Neo.box(
+                    color: context.neo.secondaryBackground,
+                    shadow: false,
+                  ),
                   clipBehavior: Clip.antiAlias,
                   child: ListView.separated(
                     keyboardDismissBehavior:

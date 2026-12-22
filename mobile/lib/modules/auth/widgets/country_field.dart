@@ -110,9 +110,9 @@ class _CountryFieldState extends State<CountryField> {
                 errorText: errors == null || errors.isEmpty
                     ? null
                     : errors.join(', '),
-                suffixIcon: const Icon(
+                suffixIcon: Icon(
                   Icons.expand_more_rounded,
-                  color: NeoColors.foreground,
+                  color: context.neo.foreground,
                 ),
               ),
               child: code == null
@@ -160,7 +160,7 @@ class _CountrySheetState extends State<_CountrySheet> {
           height: MediaQuery.sizeOf(context).height * 0.7,
           margin: const EdgeInsets.all(16),
           padding: const EdgeInsets.all(16),
-          decoration: Neo.box(color: NeoColors.background),
+          decoration: Neo.box(color: context.neo.background),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -171,9 +171,9 @@ class _CountrySheetState extends State<_CountrySheet> {
                 textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
                   hintText: context.t('AuthPage.searchCountry'),
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.search_rounded,
-                    color: NeoColors.foreground,
+                    color: context.neo.foreground,
                   ),
                 ),
                 onChanged: (value) => setState(() => _query = value.trim()),
@@ -181,7 +181,10 @@ class _CountrySheetState extends State<_CountrySheet> {
               const SizedBox(height: 12),
               Expanded(
                 child: Container(
-                  decoration: Neo.box(shadow: false),
+                  decoration: Neo.box(
+                    color: context.neo.secondaryBackground,
+                    shadow: false,
+                  ),
                   clipBehavior: Clip.antiAlias,
                   child: ListView.separated(
                     keyboardDismissBehavior:
@@ -199,7 +202,7 @@ class _CountrySheetState extends State<_CountrySheet> {
                           behavior: HitTestBehavior.opaque,
                           onTap: () => Navigator.of(context).pop(country),
                           child: Container(
-                            color: selected ? NeoColors.main : null,
+                            color: selected ? context.neo.main : null,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 14,
                               vertical: 12,

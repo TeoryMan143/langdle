@@ -104,7 +104,7 @@ function Game() {
                   ease: 'easeInOut',
                 }}
                 className={cn(
-                  'hidden w-[90%] md:w-auto text-xs md:text-base absolute text-danger rounded-base shadow-shadow show-animation md:px-4 h-[80%] place-items-center left-1/2 -translate-x-1/2 z-5 border-2 border-border bg-white',
+                  'hidden w-[90%] md:w-auto text-xs md:text-base absolute text-danger rounded-base shadow-shadow show-animation md:px-4 h-[80%] place-items-center left-1/2 -translate-x-1/2 z-5 border-2 border-border bg-secondary-background',
                   { grid: !!queryError },
                 )}
               >
@@ -116,7 +116,7 @@ function Game() {
                   setQuery(e.target.value.toLowerCase().trim());
                   setSelectedLang(null);
                 }}
-                className='relative text-center h-full bg-white z-10'
+                className='relative text-center h-full bg-secondary-background z-10'
                 placeholder={t('typeGuess')}
                 ref={inputRef}
               />

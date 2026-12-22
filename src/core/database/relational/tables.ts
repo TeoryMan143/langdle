@@ -120,6 +120,7 @@ export const languageRequestTable = pgTable(
     exonym: text(),
     features: featuresEnum().array().notNull().default(sql`'{}'`),
     partial: featuresEnum().array().notNull().default(sql`'{}'`),
+    searchParams: text('search_params').array().notNull().default(sql`'{}'`),
     description: text().notNull(),
     /** Bucket key of the uploaded flag while the request is open. */
     flagKey: text('flag_key').notNull(),

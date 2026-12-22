@@ -39,7 +39,7 @@ class AuthFormCard extends StatelessWidget {
                   Text(
                     subtitle,
                     textAlign: TextAlign.center,
-                    style: NeoText.muted,
+                    style: NeoText.muted(context),
                   ),
                 ],
                 const SizedBox(height: 16),
@@ -80,7 +80,7 @@ class AuthSwitchLink extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: 4,
       children: [
-        Text(question, style: NeoText.muted),
+        Text(question, style: NeoText.muted(context)),
         Semantics(
           link: true,
           child: GestureDetector(

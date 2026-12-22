@@ -94,7 +94,7 @@ class ProfileLanguages extends StatelessWidget {
                 Expanded(
                   child: Text(
                     context.t('AccountPage.unknownError'),
-                    style: NeoText.muted,
+                    style: NeoText.muted(context),
                   ),
                 ),
                 NeoButton(

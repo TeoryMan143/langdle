@@ -344,7 +344,7 @@ predate the split and stay exactly as the mobile app calls them.
 
 | Method | Path | Guard | Purpose |
 | --- | --- | --- | --- |
-| POST | `/` | B | **multipart**, the only non-JSON body: `data` (JSON `{ code, name, exonym?, features, partial, description, locale? }`) and `flag` (PNG/JPEG/WebP ≤ 2 MB). `409 langExists` / `requestPending`, `400 invalidFlag` |
+| POST | `/` | B | **multipart**, the only non-JSON body: `data` (JSON `{ code, name, exonym?, features, partial, searchParams?, description, locale? }`, `searchParams` the other names to find it by, added to name, exonym and code when accepted) and `flag` (PNG/JPEG/WebP ≤ 2 MB). `409 langExists` / `requestPending`, `400 invalidFlag` |
 | GET | `/mine` | B | the caller's language requests, each with its `flagUrl` |
 | GET | `/?state=` | B + A | every language request, with author |
 | PUT | `/:id/accept` | B + A | creates the language **inactive**, publishes the flag, gives the author edit permission and emails them |

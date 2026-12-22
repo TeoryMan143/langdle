@@ -19,6 +19,7 @@
     "data": "Data",
     "home": "Home",
     "loading": "Loading",
+    "darkTheme": "Dark theme",
     "selectLanguage": "Select a language"
   },
   "Footer": {
@@ -591,7 +592,9 @@
     "removeLocation": "Remove location",
     "viewOnMap": "View on map",
     "invalidLocation": "Each location needs a latitude between -90 and 90 and a longitude between -180 and 180",
-    "status": "Status"
+    "status": "Status",
+    "searchParams": "Search terms",
+    "searchParamsHint": "Other names players may type to find it, separated by commas."
   },
   "AccountPage": {
     "title": "Account",
@@ -714,7 +717,8 @@
       "flagRequired": "A flag is required",
       "flagType": "Use a PNG, JPEG or WebP image",
       "flagSize": "The image is larger than 2 MB"
-    }
+    },
+    "searchParams": "Search terms"
   },
   "Emails": {
     "changeRequest": {
